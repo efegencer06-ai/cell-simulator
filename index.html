@@ -168,7 +168,7 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
       <button data-tab="set" data-t="tSet"></button>
       <button id="bFsM" class="fsm"></button>
     </nav>
-    <small class="ver">Cell Simulator · v1.1</small>
+    <small class="ver">Cell Simulator · v1.2</small>
   </div>
   <div id="mTab" class="glass">
     <section data-sec="how"><h2 data-t="tHow"></h2><p data-t="tagline"></p><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li><li data-t="how5"></li><li data-t="how4"></li></ul></section>
@@ -364,6 +364,12 @@ body.mob .panel{padding:16px;max-height:calc(100vh - 16px)}
   #mTab{grid-column:2;margin:8px;padding:14px;max-height:calc(100vh - 16px);overflow:auto}
 }
 </style>
+<style>
+#joy{position:fixed;z-index:30;width:0;height:0;pointer-events:none}
+#joy::before{content:"";position:absolute;left:-58px;top:-58px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),rgba(255,255,255,.14));border:2px solid rgba(255,255,255,.35);box-shadow:0 0 24px rgba(95,211,243,.25)}
+#joyK{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,213,74,.85) 45%,rgba(255,150,60,.85));box-shadow:0 4px 14px rgba(0,0,0,.4)}
+</style>
+<div id="joy" hidden><div id="joyK"></div></div>
 <div id="iris" hidden></div>
 <div id="banner" aria-live="polite"><small id="bnK"></small><b id="bnT"></b><span id="bnS"></span></div>
 
@@ -2450,6 +2456,44 @@ function mobUpd() { document.body.classList.toggle('mob', MQ.matches); document.
 addEventListener('resize', mobUpd); mobUpd();
 let reqOpen = false;
 $('#reqTg').onclick = () => { reqOpen = !reqOpen; $('#reqs').classList.toggle('open', reqOpen); $('#reqTg').setAttribute('aria-expanded', String(reqOpen)); };
+/* ================= v1.2: floating touch joystick (bottom half of the screen) ================= */
+Object.assign(T.tr, {how1:'Bilgisayarda hücren fare imlecini takip eder. Telefonda parmağını ekranın alt yarısında herhangi bir yere koy: joystick orada belirir, sürükleyerek yön verirsin. Farklı besinler farklı miktarda ATP verir.',
+i_joy:['Joystick','Ekranın alt yarısında herhangi bir yere parmağını koy: joystick orada belirir. Parmağını sürükleyerek yön ver; ne kadar uzağa çekersen o kadar hızlı gidersin. Bırakınca durursun.']});
+Object.assign(T.en, {how1:'On a computer your cell follows the mouse. On a phone, put your finger anywhere on the bottom half of the screen: a joystick appears there and you steer by dragging. Each kind of food gives a different amount of ATP.',
+i_joy:['Joystick','Put your finger anywhere on the bottom half of the screen: a joystick appears there. Drag to steer; the further you pull, the faster you go. Let go to stop.']});
+const JR = 58, joyEl = $('#joy'), knobEl = $('#joyK');
+let joy = null;
+const coarse = matchMedia('(pointer: coarse)');
+function joyShow() {
+  if (!joy) { joyEl.hidden = true; return; }
+  joyEl.hidden = false; joyEl.style.left = joy.x + 'px'; joyEl.style.top = joy.y + 'px';
+  knobEl.style.transform = `translate(${joy.dx}px, ${joy.dy}px)`;
+}
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch' || !playing || paused || isPlant() || e.clientY < VH * .5) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  joy = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0};
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  target.x = S.x; target.y = S.y; joyShow();
+}, {capture: true});
+cv.addEventListener('pointermove', e => {
+  if (!joy || e.pointerId !== joy.id) return;
+  e.stopImmediatePropagation();
+  let dx = e.clientX - joy.x, dy = e.clientY - joy.y; const d = Math.hypot(dx, dy);
+  if (d > JR) { dx *= JR / d; dy *= JR / d; }
+  joy.dx = dx; joy.dy = dy; joyShow();
+}, {capture: true});
+const joyEnd = e => { if (!joy || e.pointerId !== joy.id) return; joy = null; target.x = S.x; target.y = S.y; joyShow(); };
+cv.addEventListener('pointerup', joyEnd); cv.addEventListener('pointercancel', joyEnd);
+function joyTick() {
+  if (coarse.matches && playing && !isPlant()) infoT('i_joy');
+  if (!joy) return;
+  if (!playing || paused || isPlant()) { joy = null; joyShow(); return; }
+  const m = Math.hypot(joy.dx, joy.dy) / JR;
+  if (m < .15) { target.x = S.x; target.y = S.y; return; }
+  const k = (20 + 110 * Math.min(1, m)) / (m * JR);
+  target.x = S.x + joy.dx * k; target.y = S.y + joy.dy * k;
+}
 /* ================= UI ================= */
 const fmt = v => Math.floor(v).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
 function dmgPanel() {
@@ -2664,7 +2708,7 @@ if (isPlant()) plantInit(); else resetWorld(); if (S.stage === 2) layout();
 let last = performance.now(), hudT = 0, saveT = 0;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; flashA = Math.max(0, flashA - dt * 1.6); irisTick(now);
-  if (playing && !paused) { update(dt); fxUpdate(dt); hudT -= dt; saveT -= dt; if (hudT <= 0) { hud(); hudT = .1; } if (saveT <= 0) { save(); saveT = 5; } }
+  if (playing && !paused) { joyTick(); update(dt); fxUpdate(dt); hudT -= dt; saveT -= dt; if (hudT <= 0) { hud(); hudT = .1; } if (saveT <= 0) { save(); saveT = 5; } }
   if (!playing) { drawMenu(now); if (isOn('#start') && menuTab === 'look') drawPreview(now / 1000); } else draw();
   if (playing && !isPlant()) drawMini(); if (isOn('#win')) { if (winCr) drawWin(now / 1000); else if (badgeK) drawBadge(now / 1000); } envCheck();
   requestAnimationFrame(frame);
