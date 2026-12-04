@@ -168,7 +168,7 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
       <button data-tab="set" data-t="tSet"></button>
       <button id="bFsM" class="fsm"></button>
     </nav>
-    <small class="ver">Cell Simulator · v1.0.1</small>
+    <small class="ver">Cell Simulator · v1.0.3</small>
   </div>
   <div id="mTab" class="glass">
     <section data-sec="how"><h2 data-t="tHow"></h2><p data-t="tagline"></p><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li><li data-t="how5"></li><li data-t="how4"></li></ul></section>
@@ -1897,45 +1897,46 @@ function drawBG(key, tm, cx, cy, opt = {}) {
   ctx.save();
   if (opt.plant) silPlant(key, tm, W, opt.gy); else silLayer(key, tm, cx, cy, W, H, C);
   ctx.lineCap = 'round';
+  /* extra details: drawn in screen space, so the cell's movement never moves them; slow and faint so they stay in the background */
   if (bgd.ray && !opt.plant) {
-    for (let i = 0; i < 6; i++) {
-      const x = wrapv(hsh(i + 40) * W * 1.4 - cx, W * 1.4) - W * .2 + Math.sin(tm * .25 + i * 2) * 30, w = 50 + hsh(i + 41) * 110, al = .05 + .04 * Math.sin(tm * .6 + i);
+    for (let i = 0; i < 5; i++) {
+      const x = hsh(i + 40) * W * 1.2 - W * .1 + Math.sin(tm * .12 + i * 2) * 25, w = 50 + hsh(i + 41) * 110, al = .03 + .02 * Math.sin(tm * .35 + i);
       const g = ctx.createLinearGradient(0, 0, 0, H * .95); g.addColorStop(0, bgRgb(C.acc, al * 1.6)); g.addColorStop(1, bgRgb(C.acc, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + w, 0); ctx.lineTo(x + w * 1.8 + H * .25, H * .95); ctx.lineTo(x + H * .25, H * .95); ctx.fill();
     }
   }
   if (bgd.flow) {
-    for (let i = 0; i < 22; i++) {
-      const sp = 60 + hsh(i + 60) * 120, L = 80 + hsh(i + 61) * 180, x = wrapv(hsh(i + 62) * W * 1.5 + tm * sp - cx, W * 1.5) - L, y = wrapv(hsh(i + 63) * H - cy, H);
-      const ph = (tm * sp / (W * 1.5) + hsh(i + 64)) % 1, al = .16 * Math.sin(ph * Math.PI);
+    for (let i = 0; i < 12; i++) {
+      const sp = 22 + hsh(i + 60) * 30, L = 80 + hsh(i + 61) * 160, x = wrapv(hsh(i + 62) * W * 1.5 + tm * sp, W * 1.5) - L, y = hsh(i + 63) * H;
+      const ph = (tm * sp / (W * 1.5) + hsh(i + 64)) % 1, al = .08 * Math.sin(ph * Math.PI);
       const g = ctx.createLinearGradient(x, 0, x + L, 0); g.addColorStop(0, bgRgb(C.acc, 0)); g.addColorStop(.7, bgRgb(C.acc, al)); g.addColorStop(1, bgRgb(C.acc, 0));
-      ctx.strokeStyle = g; ctx.lineWidth = 1.5 + hsh(i + 65) * 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + L / 2, y + Math.sin(tm + i) * 8, x + L, y); ctx.stroke();
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2 + hsh(i + 65); ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + L / 2, y + Math.sin(tm * .5 + i) * 6, x + L, y); ctx.stroke();
     }
   }
   if (bgd.bub) {
     const gy = opt.plant ? opt.gy : H;
-    for (let i = 0; i < 46; i++) {
-      const r = 1.5 + hsh(i + 80) * 4.5, sp = 14 + hsh(i + 81) * 30;
+    for (let i = 0; i < 28; i++) {
+      const r = 1.5 + hsh(i + 80) * 3.5, sp = 8 + hsh(i + 81) * 14;
       if (wat) {
-        const y = gy - wrapv(hsh(i + 82) * gy + tm * sp * 1.6 + cy, gy + 40), x = wrapv(hsh(i + 83) * W - cx, W) + Math.sin(tm * 1.4 + i) * 6;
-        ctx.strokeStyle = bgRgb(C.acc, .35); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, r + 1, 0, 7); ctx.stroke();
-        ctx.fillStyle = bgRgb([255, 255, 255], .35); ctx.beginPath(); ctx.arc(x - r * .35, y - r * .35, Math.max(.6, r * .3), 0, 7); ctx.fill();
+        const y = gy - wrapv(hsh(i + 82) * gy + tm * sp, gy + 40), x = hsh(i + 83) * W + Math.sin(tm * .9 + i) * 5;
+        ctx.strokeStyle = bgRgb(C.acc, .2); ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(x, y, r + 1, 0, 7); ctx.stroke();
+        ctx.fillStyle = bgRgb([255, 255, 255], .18); ctx.beginPath(); ctx.arc(x - r * .35, y - r * .35, Math.max(.6, r * .3), 0, 7); ctx.fill();
       } else {
-        const x = wrapv(hsh(i + 83) * W + tm * sp - cx, W + 40) - 20, y = wrapv(hsh(i + 82) * gy + Math.sin(tm * .7 + i) * 25 - cy, gy);
-        ctx.fillStyle = bgRgb(key === 'sky' ? [255, 255, 255] : [255, 236, 150], .55); ctx.beginPath(); ctx.arc(x, y, r * .6, 0, 7); ctx.fill();
-        ctx.strokeStyle = bgRgb([255, 255, 255], .3); ctx.lineWidth = .8; for (let k = 0; k < 5; k++) { const a = k * 1.256 + tm; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * r * 1.8, y + Math.sin(a) * r * 1.8); ctx.stroke(); }
+        const x = wrapv(hsh(i + 83) * W + tm * sp, W + 40) - 20, y = hsh(i + 82) * gy + Math.sin(tm * .5 + i) * 20;
+        ctx.fillStyle = bgRgb(key === 'sky' ? [255, 255, 255] : [255, 236, 150], .3); ctx.beginPath(); ctx.arc(x, y, r * .6, 0, 7); ctx.fill();
+        ctx.strokeStyle = bgRgb([255, 255, 255], .16); ctx.lineWidth = .8; for (let k = 0; k < 5; k++) { const a = k * 1.256 + tm * .4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * r * 1.8, y + Math.sin(a) * r * 1.8); ctx.stroke(); }
       }
     }
   }
   if (bgd.glow) {
     const col = wat ? C.acc : key === 'land' ? [220, 255, 120] : [255, 250, 210];
-    for (let i = 0; i < 34; i++) {
-      const x = wrapv(hsh(i + 100) * W * 1.3 - cx + Math.sin(tm * .3 + i) * 20, W * 1.3) - W * .15, y = wrapv(hsh(i + 101) * H * 1.3 - cy + Math.cos(tm * .25 + i) * 20, H * 1.3) - H * .15;
-      const tw = Math.max(0, Math.sin(tm * (1 + hsh(i + 102) * 2) + i * 3)), r = 2 + hsh(i + 103) * 3;
+    for (let i = 0; i < 20; i++) {
+      const x = hsh(i + 100) * W + Math.sin(tm * .15 + i) * 18, y = hsh(i + 101) * H + Math.cos(tm * .12 + i) * 18;
+      const tw = Math.max(0, Math.sin(tm * (.4 + hsh(i + 102) * .6) + i * 3)), r = 2 + hsh(i + 103) * 2.5;
       if (tw < .05) continue;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 6); g.addColorStop(0, bgRgb(col, .55 * tw)); g.addColorStop(1, bgRgb(col, 0));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 6); g.addColorStop(0, bgRgb(col, .3 * tw)); g.addColorStop(1, bgRgb(col, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 6, 0, 7); ctx.fill();
-      ctx.fillStyle = bgRgb([255, 255, 255], .8 * tw); ctx.beginPath(); ctx.arc(x, y, r * .5, 0, 7); ctx.fill();
+      ctx.fillStyle = bgRgb([255, 255, 255], .45 * tw); ctx.beginPath(); ctx.arc(x, y, r * .5, 0, 7); ctx.fill();
     }
   }
   ctx.restore();
@@ -1945,7 +1946,7 @@ function silLayer(key, tm, cx, cy, W, H, C) {
   const far = bgRgb(C.acc, .06), near = bgRgb(dark(C.bot, .6), .62), mid = bgRgb(dark(C.bot, .85), .45);
   if (key === 'pond') {
     for (let i = 0; i < 8; i++) {
-      const x = wrapv(hsh(i) * W * 1.6 - cx + tm * 5 * (hsh(i + 9) - .5), W * 1.6) - W * .3, y = wrapv(hsh(i + 3) * H * 1.6 - cy + Math.sin(tm * .2 + i) * 20, H * 1.6) - H * .3, r = 60 + hsh(i + 5) * 120;
+      const x = wrapv(hsh(i) * W * 1.6 - cx * .07 + tm * 5 * (hsh(i + 9) - .5), W * 1.6) - W * .3, y = wrapv(hsh(i + 3) * H * 1.6 - cy * .07 + Math.sin(tm * .2 + i) * 20, H * 1.6) - H * .3, r = 60 + hsh(i + 5) * 120;
       const g = ctx.createRadialGradient(x, y, r * .2, x, y, r); g.addColorStop(0, bgRgb(C.acc, .05)); g.addColorStop(1, bgRgb(C.acc, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
       ctx.strokeStyle = far; ctx.lineWidth = 3; ctx.beginPath(); for (let k = 0; k <= 24; k++) { const a = k / 24 * 6.2832, rr = r * (.9 + .05 * Math.sin(a * 3 + tm * .8 + i)); k ? ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : ctx.moveTo(x + rr, y); } ctx.stroke();
@@ -1977,7 +1978,7 @@ function silLayer(key, tm, cx, cy, W, H, C) {
     ctx.fillStyle = mid; ctx.beginPath(); ctx.moveTo(0, H);
     for (let x = 0; x <= W; x += 20) ctx.lineTo(x, H - 40 - 22 * Math.sin((x + cx * .1) * .006) - 12 * Math.sin((x + cx * .1) * .017)); ctx.lineTo(W, H); ctx.fill();
     for (let s = 0; s < 3; s++) {
-      const dir = s % 2 ? -1 : 1, sx = wrapv(hsh(s + 90) * W * 2 + dir * tm * (30 + s * 12) - cx, W * 2) - W * .5, sy = wrapv(hsh(s + 91) * H * .8 - cy, H * .8) + H * .05;
+      const dir = s % 2 ? -1 : 1, sx = wrapv(hsh(s + 90) * W * 2 + dir * tm * (30 + s * 12) - cx * .1, W * 2) - W * .5, sy = wrapv(hsh(s + 91) * H * .8 - cy * .1, H * .8) + H * .05;
       ctx.fillStyle = bgRgb(dark(C.bot, .6), .45);
       for (let k = 0; k < 9; k++) {
         const x = sx + (k % 3) * 34 * dir + Math.sin(tm * 2 + k) * 4 + (k / 3 | 0) * 16, y = sy + (k / 3 | 0) * 22 + Math.cos(tm * 1.5 + k) * 3, w = 16;
@@ -1998,7 +1999,7 @@ function silLayer(key, tm, cx, cy, W, H, C) {
     }
   } else {
     for (let i = 0; i < 9; i++) {
-      const x = wrapv(hsh(i + 140) * W * 1.6 + tm * (8 + hsh(i + 141) * 10) - cx, W * 1.6) - W * .3, y = wrapv(hsh(i + 142) * H - cy, H), s = 40 + hsh(i + 143) * 60;
+      const x = wrapv(hsh(i + 140) * W * 1.6 + tm * (8 + hsh(i + 141) * 10) - cx * .05, W * 1.6) - W * .3, y = wrapv(hsh(i + 142) * H - cy * .05, H), s = 40 + hsh(i + 143) * 60;
       ctx.fillStyle = bgRgb([255, 255, 255], .1 + hsh(i + 144) * .08);
       for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + (k - 2) * s * .55, y - Math.sin(k / 4 * 3.1416) * s * .45, s * (.45 + .25 * Math.sin(k / 4 * 3.1416)), 0, 7); ctx.fill(); }
     }
@@ -2016,7 +2017,7 @@ function silPlant(key, tm, W, gy) {
 }
 function drawMenu(now) {
   const tm = now / 1000, key = menuBg || themeKey();
-  drawBG(key, tm, tm * 12, 0, {});
+  drawBG(key, tm, Math.sin(tm * .05) * 500 + tm * 25, Math.cos(tm * .04) * 300, {});
   const A = $('#mSide').getBoundingClientRect(), B = $('#mTab').getBoundingClientRect(), free = B.left - A.right;
   if (free > 220 && A.width) {
     const cx = (A.right + B.left) / 2, cy = VH * .5, r = Math.min(105, free * .17), p = (tm % 6) / 6;
@@ -2268,9 +2269,9 @@ function drawBadge(now) {
 function silDeep(tm, cx, cy, W, H, C) {
   const near = bgRgb(dark(C.bot, .6), .7), mid = bgRgb(dark(C.bot, .85), .5);
   ctx.fillStyle = 'rgba(255,255,255,.28)';
-  for (let i = 0; i < 80; i++) { const x = wrapv(hsh(i + 160) * W - cx + Math.sin(tm * .3 + i) * 10, W), y = wrapv(hsh(i + 161) * H + tm * (6 + hsh(i + 162) * 10) - cy, H); ctx.fillRect(x, y, 1.8, 1.8); }
+  for (let i = 0; i < 80; i++) { const x = wrapv(hsh(i + 160) * W - cx * .1 + Math.sin(tm * .3 + i) * 10, W), y = wrapv(hsh(i + 161) * H + tm * (6 + hsh(i + 162) * 10) - cy * .1, H); ctx.fillRect(x, y, 1.8, 1.8); }
   for (let i = 0; i < 6; i++) {
-    const x = wrapv(hsh(i + 170) * W * 1.4 - cx + Math.sin(tm * .2 + i) * 30, W * 1.4) - W * .2, y = wrapv(hsh(i + 171) * H * 1.4 - tm * (8 + hsh(i + 172) * 8) - cy, H * 1.4) - H * .2, s = 24 + hsh(i + 173) * 30, pl = 1 + .08 * Math.sin(tm * 2 + i);
+    const x = wrapv(hsh(i + 170) * W * 1.4 - cx * .06 + Math.sin(tm * .2 + i) * 30, W * 1.4) - W * .2, y = wrapv(hsh(i + 171) * H * 1.4 - tm * (8 + hsh(i + 172) * 8) - cy * .06, H * 1.4) - H * .2, s = 24 + hsh(i + 173) * 30, pl = 1 + .08 * Math.sin(tm * 2 + i);
     const g = ctx.createRadialGradient(x, y, 0, x, y, s * 2.4); g.addColorStop(0, bgRgb(C.acc, .18)); g.addColorStop(1, bgRgb(C.acc, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * 2.4, 0, 7); ctx.fill();
     ctx.fillStyle = bgRgb(C.acc, .16); ctx.strokeStyle = bgRgb(C.acc, .38); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.ellipse(x, y, s * pl, s * .75 / pl, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
