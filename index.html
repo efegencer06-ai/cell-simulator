@@ -101,7 +101,7 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
 @media(max-width:700px){#reqs{display:none}#hint{display:none}.btns kbd{display:none}}
 </style>
 <div id="act" hidden>
-  <div id="reqs" class="glass"><h3 id="reqH"></h3><ul id="reqList"></ul></div>
+  <div id="reqs" class="glass"><button id="reqTg" aria-expanded="false" aria-controls="reqList"><h3 id="reqH"></h3><span id="reqN"></span><i class="chev" aria-hidden="true"></i></button><ul id="reqList"></ul></div>
   <div class="btns"><button id="bMarket"><span data-t="market"></span><kbd>M</kbd></button><button id="bDiv" disabled><span id="divL"></span><kbd>B</kbd></button></div>
   <div id="hint" data-t="hint"></div>
 </div>
@@ -168,7 +168,7 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
       <button data-tab="set" data-t="tSet"></button>
       <button id="bFsM" class="fsm"></button>
     </nav>
-    <small class="ver">Cell Simulator · v1.0.3</small>
+    <small class="ver">Cell Simulator · v1.1</small>
   </div>
   <div id="mTab" class="glass">
     <section data-sec="how"><h2 data-t="tHow"></h2><p data-t="tagline"></p><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li><li data-t="how5"></li><li data-t="how4"></li></ul></section>
@@ -306,6 +306,63 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
 @keyframes panIn{from{opacity:0;transform:scale(.92) translateY(12px)}}
 @keyframes winIn{from{opacity:0;transform:scale(.6) rotate(-3deg)}}
 @keyframes titleIn{from{opacity:0;transform:translateY(16px);letter-spacing:.12em}}
+</style>
+<style>
+#cv{touch-action:none}
+html,body{overscroll-behavior:none}
+#reqTg{all:unset;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box}
+#reqTg h3{flex:1;margin:0 0 6px}
+#reqN,#reqTg .chev{display:none}
+body.mob #reqs{display:block;padding:6px 12px}
+body.mob #reqTg{cursor:pointer;min-height:34px}
+body.mob #reqTg h3{margin:0;font-size:14px}
+body.mob #reqN{display:inline-block;font-weight:700;color:var(--sun);font-size:13px}
+body.mob #reqTg .chev{display:inline-block;width:8px;height:8px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(-135deg);margin:4px 4px 0}
+body.mob #reqs.open #reqTg .chev{transform:rotate(45deg);margin:0 4px 4px}
+body.mob #reqs:not(.open) #reqList{display:none}
+body.mob #reqs.open #reqList{margin-top:4px;max-height:34vh;overflow:auto}
+body.mob #reqs ul{grid-template-columns:1fr}
+body.mob #hint,body.mob .btns kbd{display:none}
+body.mob #top{top:6px;left:6px;right:6px;gap:6px;flex-wrap:nowrap}
+body.mob .atp{padding:4px 10px;gap:6px}
+body.mob .atp .big{font-size:22px}
+body.mob .atp small{font-size:11px}
+body.mob .stat{display:flex;padding:3px 8px;font-size:10px;line-height:1.15}
+body.mob .stat b{font-size:14px}
+body.mob .stat:has(#yield),body.mob .stat:has(#upkeep){display:none}
+body.mob.land .stat:has(#yield),body.mob.land .stat:has(#upkeep){display:flex}
+body.mob #bufBox span{display:none}
+body.mob #stage{display:none}
+body.mob.land #stage{display:block;font-size:13px;padding:4px 10px}
+body.mob .ic{width:38px;min-height:38px}
+body.mob .ic svg{width:18px;height:18px}
+body.mob #dmg{left:6px;top:58px;bottom:auto;width:168px;padding:8px;gap:6px;pointer-events:none}
+body.mob #dmg button{pointer-events:auto;min-height:32px;font-size:12px;padding:0 8px}
+body.mob .bar{font-size:12px}
+body.mob .bar .eff{display:none}
+body.mob #mm{display:block;left:auto;right:6px;top:58px;bottom:auto;width:104px;height:72px;border-radius:10px;pointer-events:none}
+body.mob.land #mm{top:auto;bottom:6px;left:6px;right:auto;width:120px;height:83px}
+body.mob #act{left:6px;right:6px;bottom:6px;width:auto;gap:6px;justify-items:stretch}
+body.mob .btns{gap:6px}
+body.mob .btns button{flex:1;font-size:16px;min-height:46px;padding:0 10px}
+body.mob.land #act{left:auto;width:290px}
+body.mob.land .btns button{min-height:40px;font-size:15px}
+body.mob #toast{bottom:118px;font-size:13px}
+body.mob.land #toast{bottom:60px}
+body.mob #card{top:54px;padding:10px 14px;font-size:13.5px}
+body.mob #banner{top:30%}
+body.mob #banner b{font-size:clamp(26px,7vw,40px)}
+body.mob #banner span{font-size:14px}
+body.mob .ov{padding:8px}
+body.mob .panel{padding:16px;max-height:calc(100vh - 16px)}
+@media (max-height:520px) and (min-width:600px){
+  #start.menu.on{display:grid;grid-template-columns:230px 1fr;overflow:hidden}
+  #mSide{margin:8px 0 8px 8px;padding:12px;gap:8px;overflow:auto;max-height:calc(100vh - 16px)}
+  .logo svg{width:44px;height:44px}.logo h1{font-size:20px}.logo p{display:none}
+  #mNav{gap:6px;margin-top:0}#mNav button{min-height:36px;font-size:14px}#mNav .pri{min-height:42px;font-size:17px}
+  .ver{display:none}
+  #mTab{grid-column:2;margin:8px;padding:14px;max-height:calc(100vh - 16px);overflow:auto}
+}
 </style>
 <div id="iris" hidden></div>
 <div id="banner" aria-live="polite"><small id="bnK"></small><b id="bnT"></b><span id="bnS"></span></div>
@@ -1066,7 +1123,7 @@ function knockout() {
 }
 function spawnPU() {
   const L = isPlant() ? PUP : PUS, d = L[Math.floor(R(0, L.length))]; let x, y, k = 0;
-  if (isPlant()) { x = R(140, PW - 140); y = R(140, GY - 140); }
+  if (isPlant()) { const v0 = Math.max(140, -POX / PZ + 70), v1 = Math.min(PW - 140, (VW - POX) / PZ - 70); x = R(v0, Math.max(v0 + 1, v1)); y = R(140, GY - 140); }
   else do { x = R(120, WW() - 120); y = R(120, WH() - 120); } while (vent && Math.hypot(x - vent.x, y - vent.y) < vent.sr + 90 && ++k < 40);
   pu = {d, x, y, born: S.time}; infoT(isPlant() ? 'i_puP' : 'i_pu');
 }
@@ -1701,7 +1758,7 @@ function drawAnimal() {
   if (S.time - bornT < .9) { ctx.strokeStyle = `rgba(126,224,160,${1 - (S.time - bornT) / .9})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(hd.x, hd.y, r * (2 + (S.time - bornT) * 2), 0, 7); ctx.stroke(); }
 }
 function drawPlant() {
-  PZ = Math.min(VW / PW, VH / PH); POX = (VW - PW * PZ) / 2; POY = (VH - PH * PZ) / 2;
+  PZ = Math.min(VW / (PW * (VW < VH ? .62 : 1)), VH / PH); POX = (VW - PW * PZ) / 2; POY = (VH - PH * PZ) / 2;
   const hab = S.q[0], rep = S.q[1], stem = S.q[2], water = hab === 'su', g0 = Math.min(3, S.lvl || 0), h = lvGrow(0), k = lvGrow(1), d = lvGrow(2), T0 = S.time;
   const wood = stem === 'odunsu' && d >= 1;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -2387,6 +2444,12 @@ $('#bImp').onclick = () => {
     localStorage.setItem(KEY, raw); saveMsg('saveOk'); setTimeout(() => location.reload(), 700);
   } catch (e) { saveMsg('saveBad'); sfx('no'); }
 };
+/* ================= v1.1: phone layout (portrait + landscape) ================= */
+const MQ = matchMedia('(max-width: 760px), (max-height: 520px)');
+function mobUpd() { document.body.classList.toggle('mob', MQ.matches); document.body.classList.toggle('land', MQ.matches && innerWidth > innerHeight); }
+addEventListener('resize', mobUpd); mobUpd();
+let reqOpen = false;
+$('#reqTg').onclick = () => { reqOpen = !reqOpen; $('#reqs').classList.toggle('open', reqOpen); $('#reqTg').setAttribute('aria-expanded', String(reqOpen)); };
 /* ================= UI ================= */
 const fmt = v => Math.floor(v).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
 function dmgPanel() {
@@ -2421,6 +2484,7 @@ function hud() {
   const rq = reqs();
   $('#reqH').textContent = S.stage === 1 ? t('reqs') : S.stage === 2 ? `${t('cells')}: ${S.cells}/${MAXC}` : S.stage === 3 ? `${t('tissue')}: ${S.cells}/${MAXT}` : `${t('level')} ${S.lvl || 0}/12`;
   $('#reqList').classList.toggle('one', S.stage !== 1);
+  { const it = rq.filter(r => r[2] !== 'h'); $('#reqN').textContent = it.length ? `${it.filter(r => r[1]).length}/${it.length}` : ''; }
   $('#reqList').innerHTML = rq.map(([l, ok, f]) => `<li class="${f === 'h' ? 'h' : ok ? 'ok' : ''}">${l}</li>`).join('');
   $('#bDiv').disabled = !rq.every(r => r[1] || r[2]) || divAnim >= 0 || endT >= 0 || (S.stage === 2 && S.cells >= MAXC) || (S.stage === 3 && S.cells >= MAXT) || (S.stage === 4 && S.evo >= 3) || (S.stage === 3 && !tasksDone()) || (S.stage === 2 && S.cells >= (S.ccap ?? S.cells));
   if ($('#market').classList.contains('on')) $('#mAtp').textContent = fmt(S.atp) + ' ATP';
