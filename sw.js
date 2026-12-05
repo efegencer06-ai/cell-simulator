@@ -1,5 +1,5 @@
 /* Cell Simulator service worker: works offline, always tries to fetch the newest game first. */
-const CACHE = 'cellsim-v2.0';
+const CACHE = 'cellsim-v2.0.1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
