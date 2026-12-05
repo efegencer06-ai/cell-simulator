@@ -102,6 +102,7 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
 </style>
 <div id="act" hidden>
   <div id="reqs" class="glass"><button id="reqTg" aria-expanded="false" aria-controls="reqList"><h3 id="reqH"></h3><span id="reqN"></span><i class="chev" aria-hidden="true"></i></button><ul id="reqList"></ul></div>
+  <div class="xrow" id="xrow"><button id="xForm" hidden></button><button id="xRogue" class="bad" hidden></button><button id="xOrgan" hidden></button><button id="xDash" class="ab" hidden><span></span><i></i></button><button id="xInk" class="ab" hidden><span></span><i></i></button><button id="xBite" class="ab" hidden><span></span><i></i></button></div>
   <div class="btns"><button id="bMarket"><span data-t="market"></span><kbd>M</kbd></button><button id="bDiv" disabled><span id="divL"></span><kbd>B</kbd></button></div>
   <div id="hint" data-t="hint"></div>
 </div>
@@ -161,14 +162,16 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
     <nav id="mNav">
       <button class="pri" id="bStart"></button>
       <button id="bNew" data-t="newgame" hidden></button>
+      <button id="bDailyBack" hidden></button>
       <button data-tab="how" data-t="tHow"></button>
+      <button data-tab="prog" data-t="tProg"></button>
       <button data-tab="look" data-t="tLook"></button>
       <button data-tab="bg" data-t="tBg"></button>
       <button id="bGuide" data-t="guide"></button>
       <button data-tab="set" data-t="tSet"></button>
       <button id="bFsM" class="fsm"></button>
     </nav>
-    <small class="ver">Cell Simulator · v1.2</small>
+    <small class="ver">Cell Simulator · v2.0</small>
   </div>
   <div id="mTab" class="glass">
     <section data-sec="how"><h2 data-t="tHow"></h2><p data-t="tagline"></p><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li><li data-t="how5"></li><li data-t="how4"></li></ul></section>
@@ -189,11 +192,19 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
       <div class="lbl" data-t="trail"></div><div class="row2" id="oTrail"></div>
     </div></div>
     </section>
+    <section data-sec="mode" hidden><h2 data-t="modeT"></h2><p class="note" data-t="modeP"></p><div class="opts" id="modeL"></div></section>
+    <section data-sec="prog" hidden><h2 data-t="tProg"></h2><div class="row2" id="pgNav"><button data-pg="lab" data-t="pg_lab"></button><button data-pg="ach" data-t="pg_ach"></button><button data-pg="tree" data-t="pg_tree"></button><button data-pg="enc" data-t="pg_enc"></button><button data-pg="board" data-t="pg_board" hidden></button></div><div id="pgBox"></div></section>
     <section data-sec="bg" hidden><h2 data-t="tBg"></h2><p data-t="bgNote"></p><h3 data-t="bgPrev"></h3><div class="row2" id="bgPrev"></div><h3 data-t="bgAdd"></h3><div class="opts" id="bgOpts"></div></section>
     <section data-sec="set" hidden><h2 data-t="tSet"></h2>
       <h3 data-t="language"></h3><div class="row2"><button id="m_lTR" data-proxy="lTR">Türkçe</button><button id="m_lEN" data-proxy="lEN">English</button></div>
       <h3 data-t="sound"></h3><div class="row2"><button id="m_bMusic" data-proxy="bMusic"></button><button id="m_bSfx" data-proxy="bSfx"></button><button id="m_bCards" data-proxy="bCards"></button></div>
       <h3 data-t="fsBtn"></h3><div class="row2"><button data-proxy="fs" data-t="fsBtn"></button></div>
+      <h3 data-t="sControls"></h3><div class="row2"><button id="sTapGo"></button></div>
+      <h3 data-t="sGfx"></h3><div class="row2"><button id="sQual"></button><button id="sFps"></button><button id="sCalm"></button></div>
+      <h3 data-t="sAccess"></h3><div class="row2"><button id="sBig"></button><button id="sCb"></button></div>
+      <h3 data-t="sVol"></h3><label class="vol"><span data-t="vMus"></span><input type="range" id="vMus" min="0" max="100"></label><label class="vol"><span data-t="vSfx"></span><input type="range" id="vSfx" min="0" max="100"></label>
+      <h3 data-t="sSlot"></h3><p data-t="slotNote"></p><div class="row2" id="slotRow"></div>
+      <h3 data-t="sErr"></h3><div class="row2"><button id="bErr"></button><button id="bBug" data-t="bugRep"></button></div><small id="errMsg" role="status"></small><p class="note" data-t="bugNote"></p><p class="note" data-t="kbHint"></p>
       <h3 data-t="saveH"></h3><p data-t="saveNote"></p><textarea id="saveCode" rows="3" spellcheck="false"></textarea><div class="row2"><button id="bExp" data-t="saveExp"></button><button id="bImp" data-t="saveImp"></button></div><small id="saveMsg" role="status"></small>
     </section>
   </div>
@@ -267,7 +278,7 @@ kbd{font:700 11px/1 Nunito,sans-serif;padding:3px 5px;border-radius:5px;backgrou
     <h1 id="wT"></h1>
     <p id="wP"></p>
     <ul id="stats"></ul>
-    <div class="row"><button class="pri" id="bNext"></button><button id="bGuide2" data-t="guide" hidden></button><button id="bMenu" data-t="mainMenu"></button></div>
+    <div class="row"><button class="pri" id="bNext"></button><button id="bShare" data-t="share"></button><button id="bGuide2" data-t="guide" hidden></button><button id="bMenu" data-t="mainMenu"></button></div>
   </div>
 </div>
 
@@ -373,6 +384,89 @@ body.mob .panel{padding:16px;max-height:calc(100vh - 16px)}
 <div id="iris" hidden></div>
 <div id="banner" aria-live="polite"><small id="bnK"></small><b id="bnT"></b><span id="bnS"></span></div>
 
+<style>
+#goal{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:5;pointer-events:none;padding:6px 14px;border-radius:999px;font-size:14px;max-width:min(560px,calc(100vw - 24px));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#goal b{color:var(--sun);margin-right:6px}
+#goal.pulse{animation:goalPop .5s ease-out}
+@keyframes goalPop{0%{transform:translateX(-50%) scale(1.12);border-color:var(--sun)}100%{transform:translateX(-50%) scale(1)}}
+body.mob #goal{top:auto;bottom:112px;font-size:12.5px;padding:5px 12px;max-width:calc(100vw - 24px)}
+body.mob.land #goal{top:50px;bottom:auto;max-width:40vw}
+body.mob:has(#reqs.open) #goal{display:none}
+body.mob:not(.land):has(#xrow > button:not([hidden])) #goal{bottom:158px}
+@media (max-height:500px){#organ [data-t=orgP]{display:none}#orgGrid{grid-template-columns:repeat(3,60px)!important;grid-template-rows:repeat(3,60px)!important}#orgWrap{margin:6px 0}}
+#news{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(2,14,20,.6);padding:12px}
+#news .panel{width:min(520px,100%)}
+#news ul{padding-left:20px;margin:10px 0 16px}#news li{margin-bottom:6px;color:var(--dim)}
+</style>
+<div id="goal" class="glass" hidden><b data-t="gNext"></b><span id="goalT"></span></div>
+<div id="news" hidden><div class="panel glass"><h2 id="newsH"></h2><ul id="newsL"></ul><button class="pri" id="newsOk"></button></div></div>
+<style>
+.vol{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;margin:6px 0;color:var(--dim)}
+.vol input{accent-color:var(--sun);width:100%}
+#slotRow button{display:grid;text-align:left;gap:2px;flex:1;min-width:120px}
+#slotRow small{color:var(--dim);font-size:12px}
+#errMsg{display:block;min-height:1.2em;color:var(--sun);margin-top:4px}
+body.bigtxt #top,body.bigtxt #dmg,body.bigtxt #act,body.bigtxt #card,body.bigtxt #goal,body.bigtxt .panel,body.bigtxt #mSide,body.bigtxt #mTab{zoom:1.15}
+body.calm *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+</style>
+<style>
+.xrow{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.xrow button{min-height:38px;font-size:13.5px;padding:0 12px;position:relative;overflow:hidden}
+.xrow .bad{background:rgba(192,107,255,.3);border-color:#c06bff}
+.xrow .ab{font-family:var(--hd);font-size:15px;min-width:86px}
+.xrow .ab i{position:absolute;left:0;bottom:0;height:4px;background:var(--sun);width:0}
+body.mob .xrow{justify-content:stretch}body.mob .xrow button{flex:1;min-height:36px;font-size:12.5px;padding:0 8px}
+#orgWrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin:12px 0}
+#orgGrid{display:grid;grid-template-columns:repeat(3,84px);grid-template-rows:repeat(3,84px);gap:6px}
+#orgGrid button{border:2px dashed var(--line);font-size:13px;padding:4px;min-height:0}
+#orgPal{display:grid;gap:8px;flex:1;min-width:160px}
+#orgPal button{display:grid;text-align:left;gap:2px;border:2px solid}
+#orgPal small{color:var(--dim)}
+#orgBonus{font-weight:700;color:var(--sun)}
+body.mob #orgGrid{grid-template-columns:repeat(3,70px);grid-template-rows:repeat(3,70px)}
+</style>
+<div id="organ" class="ov"><div class="panel glass"><h2 data-t="orgT"></h2><p data-t="orgP"></p><div id="orgWrap"><div id="orgGrid"></div><div id="orgPal"></div></div><p id="orgBonus"></p><button class="pri" id="orgClose" data-t="close"></button></div></div>
+<style>
+#tut .panel{max-width:440px;text-align:center;padding:22px 24px}
+#tut .panel.tin{animation:tutIn .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes tutIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#tutIc svg{width:150px;height:100px;display:block;margin:0 auto 6px}
+#tutS{color:var(--dim);font-size:13px;letter-spacing:.08em}
+#tutT{margin:4px 0 8px}
+#tutP{line-height:1.5;margin:0 0 16px}
+#tutDots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+#tutDots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+#tutDots i.on{background:var(--sun);width:22px;border-radius:4px}
+#tutN{min-width:160px}
+</style>
+<div id="tut" class="ov" role="dialog" aria-modal="true"><div class="panel glass"><div id="tutIc"></div><div id="tutS"></div><h2 id="tutT"></h2><p id="tutP"></p><div id="tutDots"><i></i><i></i><i></i></div><button class="pri" id="tutN"></button></div></div>
+<style>
+#modeL .opt{text-align:left}#modeL .opt.daily{border-color:#c06bff;background:rgba(192,107,255,.12)}#modeL .mods{color:#d9b8ff;font-size:13px}#modeL i{color:var(--sun);font-style:normal;font-size:13px}
+#pgNav{margin:6px 0 12px}#pgBox .note{color:var(--dim);font-size:14px;margin:6px 0 12px}
+.epBig{font-family:var(--hd);font-size:30px;color:#d9b8ff;margin:0}
+.labRow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.labRow div{display:grid;gap:2px}.labRow span,.labRow small{color:var(--dim);font-size:13px}.labRow button{white-space:nowrap}
+.skins{display:flex;flex-wrap:wrap;gap:8px}.skins button{display:grid;justify-items:center;gap:4px;min-width:92px;padding:8px}
+.skins i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffd2bf,#ff9e7a 55%,#c4664a);border:2px solid #ffd2bf}
+.skins small{color:var(--dim);font-size:12px}
+.achGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ach{display:grid;gap:2px;padding:10px;border:1px solid var(--line);border-radius:12px;opacity:.5}.ach.on{opacity:1;border-color:var(--sun);background:rgba(255,213,74,.08)}
+.ach .aic{color:var(--sun);font-size:20px}.ach small{color:var(--dim);font-size:12.5px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.tn{padding:8px 16px;border-radius:999px;border:2px dashed var(--line);color:var(--dim);font-weight:700}.tn.on{border:2px solid var(--sun);color:#fff;background:rgba(255,213,74,.12)}
+.tl{width:2px;height:18px;background:var(--line);display:block}
+.tfork{display:flex;gap:28px;border-top:2px solid var(--line);padding-top:14px}.tbr{display:flex;flex-direction:column;align-items:center;gap:10px}.tsub{display:flex;gap:6px}.tsub .tn{padding:6px 10px;font-size:13px}
+.enc{display:grid;gap:6px}.enc details{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.enc summary{cursor:pointer;font-weight:700}.enc p{color:var(--dim);margin:6px 0 0;font-size:14px}.encL{color:var(--dim);opacity:.5;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.nameRow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.nameRow input{display:block;margin-top:4px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:inherit}
+#boards ol{padding-left:22px}#boards li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}#boards li.me b{color:var(--sun)}
+#achPop{position:fixed;right:16px;top:90px;z-index:40;display:grid;gap:2px;padding:12px 16px;border-radius:14px;max-width:280px;transform:translateX(120%);transition:transform .45s cubic-bezier(.2,1.2,.4,1);pointer-events:none;border:1px solid var(--sun)}
+#achPop.on{transform:none}#achK{color:var(--sun);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}#achN{font-family:var(--hd);font-size:18px}#achD{color:var(--dim);font-size:13px}
+body.mob #achPop{top:auto;bottom:200px;right:10px}
+#dailyEnd .panel{text-align:center;max-width:440px}#dlS{font-family:var(--hd);font-size:34px;color:var(--sun);margin:6px 0}
+#bDailyBack{border-color:#c06bff}
+</style>
+<div id="achPop" class="glass" aria-live="polite"><span id="achK"></span><b id="achN"></b><span id="achD"></span></div>
+<div id="dailyEnd" class="ov" role="dialog" aria-modal="true"><div class="panel glass"><h2 id="dlT"></h2><p id="dlS"></p><p id="dlP"></p><button class="pri" id="dlBack"></button></div></div>
 <script>
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -504,6 +598,54 @@ i_larva:['Larva','Small, slow grubs. Easy to catch.'],i_shrimp:['Small shrimp','
 i_animal:['Animal','Your cells now form organs such as muscles, nerves and a gut. Use Evolve to answer three questions and choose which animal you become.'],
 i_plant:['Plant','Your chloroplasts turn light into sugar (photosynthesis). Leaves inside the light beams make far more ATP. Use Evolve to answer three questions.'],
 i_pest:['Aphid','Tiny insects that suck the plant\'s sap. Click them to squash them.'],i_drought:['Drought','With little water the plant closes its pores (stomata) and photosynthesis slows. Deep roots soften the blow.']});
+/* ================= PREFERENCES (kept apart from the save so every slot shares them) ================= */
+const PKEY = 'cellsim-prefs';
+const PREF = {tapGo: 1, fps: 60, quality: 'high', bigText: 0, calm: 0, cb: 0, musV: .8, sfxV: .8, seenVer: '', slot: 1};
+try { Object.assign(PREF, JSON.parse(localStorage.getItem(PKEY) || '{}')); } catch (e) {}
+const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify(PREF)); } catch (e) {} };
+const slotKey = n => n === 'd' ? 'hucre-v01-daily' : n > 1 ? 'hucre-v01-s' + n : 'hucre-v01';
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const seedOf = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+const mulberry = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+if (PREF.slot === 'd') Math.random = mulberry(seedOf('cellsim-' + today())); /* daily challenge: same world for everyone today */
+/* errors are kept so a player can copy them into a bug report */
+const ERRS = (() => { try { return JSON.parse(localStorage.getItem('cellsim-errors') || '[]'); } catch (e) { return []; } })();
+function logErr(msg) {
+  ERRS.push(new Date().toISOString().slice(0, 19) + ' v2.0 ' + String(msg).slice(0, 300));
+  while (ERRS.length > 20) ERRS.shift();
+  try { localStorage.setItem('cellsim-errors', JSON.stringify(ERRS)); } catch (e) {}
+}
+addEventListener('error', e => logErr((e.message || 'error') + ' @' + (e.lineno || 0) + ':' + (e.colno || 0)));
+addEventListener('unhandledrejection', e => logErr('promise: ' + (e.reason && e.reason.message || e.reason)));
+/* extension points used by the feature files (40-*.js): per-step logic, drawing, and stat multipliers */
+const HOOK = {tick: [], after: [], world: [], screen: [], speed: [], power: [], gain: [], plant: [], hurt: [], lock: [], stageStart: [], end: [], newGame: [], ko: []};
+const hookMul = (k, v) => HOOK[k].reduce((a, f) => a * f(), v);
+/* ================= SPRITE CACHE: soft glows and the vignette are drawn once and reused every frame ================= */
+const SPR = new Map();
+function glowSpr(rgb, core) {
+  const key = rgb.map(v => v >> 3).join(',') + (core ? '+' : '');
+  let c = SPR.get(key);
+  if (!c) {
+    c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32), s = `${rgb[0] | 0},${rgb[1] | 0},${rgb[2] | 0}`;
+    if (core) gr.addColorStop(0, 'rgba(255,248,208,1)');
+    gr.addColorStop(core ? .35 : 0, `rgba(${s},1)`); gr.addColorStop(1, `rgba(${s},0)`);
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    SPR.set(key, c); if (SPR.size > 96) SPR.delete(SPR.keys().next().value);
+  }
+  return c;
+}
+const hexRgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+let vigC = null, vigK = '';
+function vignette(c2, W, H, a = .55) {
+  const k = `${W}x${H}x${a}`;
+  if (k !== vigK) {
+    vigK = k; vigC = document.createElement('canvas'); vigC.width = Math.max(1, Math.round(W / 2)); vigC.height = Math.max(1, Math.round(H / 2));
+    const g = vigC.getContext('2d'), w = vigC.width, h = vigC.height, v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,10,15,${a})`); g.fillStyle = v; g.fillRect(0, 0, w, h);
+  }
+  c2.drawImage(vigC, 0, 0, W, H);
+}
 /* ================= DATA ================= */
 const ORG = [
 {id:'ribo',cat:'prod',max:5,price:15,up:.02,start:1,c:'#8a74a8',n:['Ribozom','Ribosome'],e:['Tüm organeller −%5 ucuz','All organelles 5% cheaper'],i:['Ribozomlar her organelin proteinlerini üretir. Ne kadar çok ribozom, o kadar ucuz yapım.','Ribosomes build the proteins of every organelle. More ribosomes, cheaper building.']},
@@ -523,7 +665,7 @@ const ORG = [
 {id:'dnar',cat:'defense',max:3,price:120,up:.05,c:'#b39ddb',n:['DNA tamir enzimleri','DNA repair enzymes'],e:['DNA hasarı −%30','DNA damage −30%'],i:['Hasarlı DNA parçasını kesip çıkarır ve sağlam iplikten kopyalayarak yeniden yazar.','They cut out the damaged stretch of DNA and rewrite it by copying the intact strand.']},
 {id:'centro',cat:'div',max:1,price:300,up:.05,req:['ribo',2],c:'#e8e8e8',n:['Sentrozom','Centrosome'],e:['Bölünme için gerekli','Required for division'],i:['Bölünmede iğ ipliklerini düzenler; kromozomlar iki yeni hücreye eşit dağılır.','It organises the spindle during division so chromosomes split evenly between the two cells.']}];
 const CORG = [
-{id:'adh',cat:'grow',max:3,price:250,c:'#ffb38a',n:['Yapışma proteinleri','Adhesion proteins'],e:['Koloni sınırı +4 hücre','Colony limit +4 cells'],i:['Çok hücreliliğin ilk adımı hücrelerin birbirine yapışmasıdır. Yapışma proteinleri hücreleri bir arada tutar.','The first step to multicellularity is cells sticking together. Adhesion proteins hold them in place.']},
+{id:'adh',cat:'grow',max:3,price:250,c:'#ffb38a',n:['Yapışma proteinleri','Adhesion proteins'],e:['Koloni kapasitesi +4 hücre','Colony capacity +4 cells'],i:['Çok hücreliliğin ilk adımı hücrelerin birbirine yapışmasıdır. Yapışma proteinleri hücreleri bir arada tutar.','The first step to multicellularity is cells sticking together. Adhesion proteins hold them in place.']},
 {id:'coord',cat:'move',max:2,grow:1,price:200,c:'#ffd7a8',n:['Kamçı uyumu','Flagella coordination'],e:['Hız +%12','Speed +12%'],i:['Volvox kolonisinde hücreler kamçılarını uyum içinde çırpar ve koloni bir top gibi yuvarlanarak yüzer.','In a Volvox colony the cells beat their flagella in step and the colony rolls through the water like a ball.']},
 {id:'digest',cat:'energy',max:2,grow:1,price:300,c:'#ff9a4d',n:['Ortak sindirim','Shared digestion'],e:['Besin başına ATP +%30','ATP per food +30%'],i:['Koloni hücreleri dışarı salgıladıkları sindirim enzimlerini ortak kullanır; herkes faydalanır.','Colony cells share the digestive enzymes they release outside; everyone benefits.']},
 {id:'signal',cat:'sense',max:2,price:180,c:'#ff5b6e',n:['Sinyal molekülleri','Signal molecules'],e:['Çekim +30 · 1: besine ok · 2: tehlikeye ok','Pull +30 · 1: food arrows · 2: danger arrows'],i:['Hücreler kimyasal sinyallerle haberleşir; koloni besine ve tehlikeye birlikte tepki verir.','Cells talk with chemical signals, so the colony reacts to food and danger together.']},
@@ -604,13 +746,13 @@ const SHAPES = ['round', 'oval', 'amoeba', 'star'], TRAILS = ['none', 'bubble', 
 const CATC = {prod:'#8a74a8',move:'#e0905a',sense:'#d94f62',energy:'#d48a1e',digest:'#8a5fd0',defense:'#3f9cc0',div:'#888',grow:'#c96f4a',hunt:'#8f7ad8',combat:'#c0392b'};
 const FOOD = {glu:{r:9,c:'#ffd54a',w:62},amino:{r:7,c:'#5fd3f3',w:15},nuc:{r:7,c:'#c48bff',w:10},fat:{r:10,c:'#ffa46b',w:8},debris:{r:13,c:'#b08a6a',w:5},bact:{r:9,c:'#7fd6c2'},diatom:{r:16,c:'#d8b55a'},alga:{r:12,c:'#8fd16a'},cil:{r:13,c:'#f4c27a'},larva:{r:12,c:'#f3e3c0'},shrimp:{r:14,c:'#ff9fb0'}};
 const OM = Object.fromEntries([...ORG, ...CORG, ...TORG, ...AORG, ...PORG].map(o => [o.id, o]));
-const DIV_COST = 3000, MAXC = 16, MAXT = 40, RC = 26, WD = {1: [2600, 1800], 2: [3800, 2600], 3: [5000, 3400], 4: [6000, 4000]}, ZS = {1: 1, 2: .78, 3: .6, 4: .55}, KEY = 'hucre-v01';
+const DIV_COST = 3000, MAXC = 16, MAXT = 40, RC = 26, WD = {1: [2600, 1800], 2: [3800, 2600], 3: [5000, 3400], 4: [6000, 4000]}, ZS = {1: 1, 2: .78, 3: .6, 4: .55}, KEY = slotKey(PREF.slot);
 let bgd = {ray: 0, bub: 0, glow: 0, flow: 0}, lang = 'tr', cardsOn = true, musicOn = true, sfxOn = true, cust = {shape: 'round', color: 0, trail: 'none'}, colSet = [];
 const LI = () => lang === 'tr' ? 0 : 1, t = k => T[lang][k] ?? T.tr[k] ?? k;
 const fresh = () => ({v: 5, stage: 1, atp: 10, total: 0, org: {ribo: 1}, dmg: {mem: 0, prot: 0, dna: 0}, seen: {}, time: 0, rep: 0, bought: 0, wins: 0, x: 650, y: 900, divided: false, cells: 2, corg: {}, cdmg: 0, colDone: false, torg: {}, tis: {move: 0, sense: 0, protect: 0, digest: 0}, choices: 0, tisDone: false, path: null, q: [], evo: 0, aorg: {}, porg: {}, plant: [], lvl: 0, task: null, lastDmg: 0, done: false});
 let S = fresh();
 try {
-  const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  const s = (() => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return JSON.parse(localStorage.getItem(KEY + '-bak') || 'null'); } })();
   if (s) {
     if (s.S) { S = Object.assign(fresh(), s.S); if (!s.S.v) { if (S.stage === 2 && S.done) { S.colDone = true; S.done = false; } S.v = 3; } if (S.v < 4) { if (S.stage === 3 && S.done) { S.tisDone = true; S.done = false; } S.v = 4; } if (S.v < 5) { if (S.stage === 4) { S.lvl = 3 * (S.q || []).length; S.task = null; } S.v = 5; } }
     lang = s.lang || 'tr'; cardsOn = s.cards !== false; musicOn = s.music !== false; sfxOn = s.sfx !== false; cust = Object.assign(cust, s.cust || {}); colSet = s.col || []; bgd = Object.assign(bgd, s.bgd || {});
@@ -654,7 +796,7 @@ const crisis = () => S.atp <= 0 && upkeep() >= .1;
 const dmgF = () => 1;
 function speed() {
   let v = S.stage === 1 ? 150 * (1 + .15 * n('flag')) : S.stage === 2 ? 135 * (1 + .12 * c('coord')) : S.stage === 3 ? 145 * (1 + .25 * S.tis.move) * (1 + .15 * tc('cilsheet')) : 175 * (1 + .15 * ac('fin')) * (1 + .1 * S.tis.move);
-  return v * (crisis() ? .6 : 1) * (fight ? .5 : 1) * (bon('speed') ? 1.6 : 1);
+  return v * (crisis() ? .6 : 1) * (fight ? .5 : 1) * (bon('speed') ? 1.6 : 1) * hookMul('speed', 1);
 }
 function power() {
   let p;
@@ -662,7 +804,7 @@ function power() {
   else if (S.stage === 2) p = (4 * S.cells * (1 + .25 * c('sting')) + 3 * n('trich') + 5 * n('toxi')) * (1 - .3 * S.cdmg / 100);
   else if (S.stage === 3) p = 6 * S.cells * (1 + .3 * tc('cnido')) * (1 + .15 * S.tis.move) * (1 - .3 * S.cdmg / 100);
   else p = isPlant() ? 0 : (240 + 25 * (S.lvl || 0) + 6 * S.wins) * (1 + .25 * ac('jaw')) * (1 + .15 * S.tis.move) * (1 - .3 * S.cdmg / 100);
-  return Math.max(1, Math.round(p * (bon('power') ? 1.5 : 1)));
+  return Math.max(1, Math.round(p * (bon('power') ? 1.5 : 1) * hookMul('power', 1)));
 }
 const price = o => Math.round(o.price * 1.4 ** (cnt(o.id) - (o.start || 0)) * (S.stage === 1 ? 1 - .05 * (n('ribo') - 1) : 1));
 const fixCost = k => Math.ceil(k === 'col' ? S.cdmg * [0, 0, 2, 4, isPlant() ? 3 : 6][S.stage] : S.dmg[k] * 1.5);
@@ -671,9 +813,9 @@ const cellR = () => Math.min(52, 28 + 1.2 * orgCount());
 const tisR = () => 40 + 12 * Math.sqrt(S.cells);
 const limitC = () => 4 + 4 * c('adh');
 const costC = () => Math.round(220 * 1.15 ** (S.cells - 2) * (1 - .12 * c('germ')));
-const costT = () => Math.round(450 * 1.1 ** ((S.cells - 16) / 2) * (1 - .1 * tc('stem')));
+const costT = () => Math.round(380 * 1.09 ** ((S.cells - 16) / 2) * (1 - .1 * tc('stem')));
 const costEvo = () => (isPlant() ? [700, 1400, 2400] : [1800, 3500, 6000])[S.evo] || 0;
-const gain = k => Math.round(gain0(k) * (bon('double') ? 2 : 1));
+const gain = k => Math.round(gain0(k) * (bon('double') ? 2 : 1) * hookMul('gain', 1));
 const pull = () => (bon('magnet') ? 350 : 0) + [0, 40 * n('cilia'), 70 + 30 * c('signal'), 60 + 60 * S.tis.sense + 50 * tc('nerve'), 60 + 50 * ac('eye2')][S.stage];
 const sense = () => [0, n('eye'), c('signal'), Math.min(2, S.tis.sense * 2 + tc('nerve')), Math.min(2, ac('eye2') + (S.tis.sense ? 1 : 0))][S.stage];
 const lossF = () => [1, 1, 1 - .4 * c('store'), 1 - .4 * tc('fatc'), 1][S.stage];
@@ -687,14 +829,14 @@ function reqs() {
     const out = [], c = Math.min(S.ccap, MAXC), free = Math.max(0, c - S.cells);
     if (S.cells >= MAXC) return out;
     out.push([t('divLeft').replace('{n}', free).replace('{c}', c), free > 0]);
-    if (S.cells >= limitC()) out.push([t('limitNeed'), false]);
+    if (S.cells >= limitC()) out.push([t('limitNeed').replace('{cap}', limitC()), false]);
     out.push([costC().toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') + ' ATP', S.atp >= costC()]);
     if (S.cdmg >= 50) out.push([t('reqC'), false]);
     if (S.ccap < MAXC && S.tasks && S.tasks.length) { out.push([t('capUp').replace('{n}', Math.min(4, MAXC - S.ccap)), true, 'h']); for (const q of S.tasks) out.push([`${tText(q)} (${tProg(q)}/${q.n})`, tProg(q) >= q.n, 'i']); }
     return out;
   }
   const out = (S.tasks || []).map(q => [`${tText(q)} (${tProg(q)}/${q.n})`, tProg(q) >= q.n]);
-  if (S.stage === 2 && S.cells >= limitC() && S.cells < MAXC) out.push([t('limitNeed'), false]);
+  if (S.stage === 2 && S.cells >= limitC() && S.cells < MAXC) out.push([t('limitNeed').replace('{cap}', limitC()), false]);
   if ((S.stage === 2 && S.cells < MAXC) || (S.stage === 3 && S.cells < MAXT)) { const cst = S.stage === 2 ? costC() : costT(); out.push([cst.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') + ' ATP', S.atp >= cst]); }
   if (S.stage !== 4 && S.cdmg >= 50) out.push([t('reqC'), false]);
   if (S.stage === 4) out.push([S.lvl >= 9 ? t('toEnd').replace('{n}', 12 - S.lvl) : t('toQ').replace('{n}', 3 - S.lvl % 3), false]);
@@ -777,10 +919,13 @@ function sched() {
     const tones = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24];
     note(mtof(tones[sg.arp[s]]), t0, e * 1.6, sg.wave, tri ? .045 : .02, AU.arp, .004, tri ? 3600 : 2200);
     if (s === 0 && bar % 2 === 0) note(mtof(ch[2] + 24), t0, e * 6, 'sine', .05, AU.arp, .02);
+    const dg = dangerLvl(); /* adaptive layer: pulses when danger is near */
+    if (dg > 0 && s % 4 === 0) note(mtof(ch[0] - 24), t0, e * 3, 'sawtooth', .07 * dg, AU.mus, .01, 380);
+    if (dg > 1 && s % 2 === 1) note(mtof(ch[0] + 13), t0, e * .8, 'square', .018, AU.arp, .003, 1500);
     AU.next += e; AU.step++;
   }
 }
-const setMix = () => { if (!AU.c) return; AU.mus.gain.value = musicOn ? .3 : 0; AU.fx.gain.value = sfxOn ? .5 : 0; };
+const setMix = () => { if (!AU.c) return; AU.mus.gain.value = musicOn ? .3 * PREF.musV : 0; AU.fx.gain.value = sfxOn ? .5 * PREF.sfxV : 0; };
 /* ================= WORLD ================= */
 const cv = $('#cv'), mm = $('#mm'), mx = mm.getContext('2d'); let ctx = cv.getContext('2d');
 let VW = 0, VH = 0, DPR = 1, zb = 1, zf = ZS[S.stage] || 1;
@@ -831,7 +976,7 @@ function spawnFoe(ty, home) {
 const count = ty => foes.filter(f => f.ty === ty && !f.home).length;
 const HEX = (() => { const out = [], sp = RC * 1.84; for (let q = -3; q <= 3; q++) for (let r = -3; r <= 3; r++) if (Math.abs(q + r) <= 3) out.push({x: sp * (q + r / 2), y: sp * r * .866}); return out.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y) || Math.atan2(a.y, a.x) - Math.atan2(b.y, b.x)); })();
 function layout() {
-  const N = Math.min(S.cells, HEX.length), ps = HEX.slice(0, N), cx = ps.reduce((s, p) => s + p.x, 0) / N, cy = ps.reduce((s, p) => s + p.y, 0) / N, co = Math.cos(colAng), si = Math.sin(colAng);
+  const N = Math.min(S.cells, HEX.length), ps = formPts(N), cx = ps.reduce((s, p) => s + p.x, 0) / N, cy = ps.reduce((s, p) => s + p.y, 0) / N, co = Math.cos(colAng), si = Math.sin(colAng);
   colCells = ps.map(p => { const u = p.x - cx, v = p.y - cy; return {x: S.x + u * co - v * si, y: S.y + u * si + v * co, ox: u, oy: v}; });
   colR = Math.max(...colCells.map(p => Math.hypot(p.ox, p.oy))) + RC;
 }
@@ -941,7 +1086,7 @@ function updatePlant(dt) {
   const dryF = drOn ? Math.min(1, .4 + .2 * pc('root')) : 1;
   let rate = 0;
   for (const L of S.plant) { L.lit = bon('sun') || beams.some(b => Math.abs(L.x - b.x) < b.w / 2); rate += (L.lit ? 1.6 : .3) * L.hp; }
-  rate *= .9 * (1 + .3 * pc('chloro')) * (1 + .1 * pc('xylem')) * dryF * (1 + .1 * S.tis.digest);
+  rate *= .9 * (1 + .3 * pc('chloro')) * (1 + .1 * pc('xylem')) * dryF * (1 + .1 * S.tis.digest) * hookMul('plant', 1);
   plantRate = rate; S.atp = Math.max(0, S.atp + (rate - upkeep()) * dt); S.total += rate * dt;
   pestT -= dt;
   if (pestT <= 0) { pestT = R(3, 6) / (1 + .15 * (S.lvl || 0)) / (1 - .3 * pc('toxin2')); pests.push({x: Math.random() < .5 ? -20 : PW + 20, y: R(200, GY), tgt: null, hp: 1, a: R(0, 6)}); infoT('i_pest'); }
@@ -1008,8 +1153,8 @@ plant: {
 const TPOOL = {
   2: [['eatk', 'bact', 8], ['atp', 0, 250], ['vent', 0, 4], ['win', 0, 1], ['eatk', 'diatom', 2], ['safe', 0, 20], ['dodge', 0, 3], ['pu', 0, 1], ['combo', 0, 4], ['explore', 0, 4], ['buy', 0, 1], ['winH', 0, 1], ['fix', 0, 1]],
   3: [['eatk', 'alga', 10], ['atp', 0, 700], ['win', 0, 1], ['eatk', 'cil', 3], ['vent', 0, 6], ['safe', 0, 25], ['dodge', 0, 4], ['pu', 0, 1], ['combo', 0, 5], ['explore', 0, 5], ['buy', 0, 1], ['winS', 0, 1], ['winH', 0, 1], ['fix', 0, 1]],
-  a: [['eatk', 'larva', 10], ['eatk', 'shrimp', 5], ['atp', 0, 900], ['win', 0, 2], ['vent', 0, 8], ['safe', 0, 35], ['dodge', 0, 6], ['pu', 0, 2], ['eat', 0, 20], ['combo', 0, 6], ['explore', 0, 5], ['buy', 0, 2], ['winS', 0, 1], ['winH', 0, 2], ['fix', 0, 2]],
-  p: [['leaf', 0, 5], ['pest', 0, 5], ['atp', 0, 300], ['lit', 0, 6], ['repair', 0, 3], ['drought', 0, 1], ['pu', 0, 1], ['buy', 0, 1], ['litT', 0, 15]]};
+  a: [['eatk', 'larva', 10], ['eatk', 'shrimp', 5], ['atp', 0, 900], ['win', 0, 2], ['vent', 0, 8], ['safe', 0, 25], ['dodge', 0, 6], ['pu', 0, 2], ['eat', 0, 20], ['combo', 0, 6], ['explore', 0, 5], ['buy', 0, 2], ['winS', 0, 1], ['winH', 0, 2], ['fix', 0, 2]],
+  p: [['leaf', 0, 5], ['pest', 0, 5], ['atp', 0, 300], ['lit', 0, 6], ['repair', 0, 3], ['drought', 0, 1], ['pu', 0, 1], ['buy', 0, 1], ['litT', 0, 15], ['bee', 0, 2], ['seed', 0, 1]]};
 function taskTick(dt) {
   if (!tActive() || !S.tasks) return;
   for (const q of S.tasks) {
@@ -1021,9 +1166,9 @@ let quizT = -1;
 const lvGrow = i => Math.max(0, Math.min(3, (S.lvl || 0) - 3 * (i + 1)));
 const quizPending = () => S.stage === 4 && S.lvl > 0 && S.lvl % 3 === 0 && S.lvl < 12 && S.q.length < S.lvl / 3;
 function makeTasks() {
-  const st = S.stage, i = st === 4 ? S.lvl : st === 2 ? (S.ccap ?? S.cells) - 2 : (S.cells - 16) / 2;
+  const st = S.stage, i = st === 4 ? S.lvl : st === 2 ? Math.round(((S.ccap ?? S.cells) - 2) * .5) : (S.cells - 16) / 4;
   const pool = st === 4 ? (isPlant() ? TPOOL.p : TPOOL.a) : TPOOL[st];
-  const cnt = st === 2 ? (i < 4 ? 1 : 2) : st === 3 ? (i < 2 ? 1 : 2) : isPlant() ? 2 : (i < 3 ? 2 : 3);
+  const cnt = st === 2 ? (i < 4 ? 1 : 2) : st === 3 ? (i < 3 ? 1 : 2) : isPlant() ? 2 : (i < 3 ? 2 : 3);
   const sc = 1 + i * (st === 4 && !isPlant() ? .18 : .12), out = [];
   let sd = (i + 1) * 7919 + st * 104729 + (isPlant() ? 13 : 0) + (S.q || []).length * 31;
   const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, order = pool.map((_, k) => k);
@@ -1032,10 +1177,11 @@ function makeTasks() {
     if (out.length >= cnt) break;
     const [k, a, n0] = pool[idx];
     if (i < 2 && (k === 'repair' || k === 'drought' || k === 'safe' || k === 'dodge' || k === 'fix' || k === 'winS')) continue;
-    let nn = k === 'combo' ? Math.min(10, Math.round(n0 * sc)) : k === 'explore' ? Math.min(9, n0 + Math.floor(i / 3)) : k === 'buy' ? Math.min(3, n0 + Math.floor(i / 4)) : k === 'fix' ? Math.min(3, n0 + Math.floor(i / 5)) : k === 'winS' || k === 'winH' ? n0 + Math.floor(i / 6) : k === 'litT' ? Math.min(45, Math.round(n0 * sc)) : k === 'drought' ? 1 : k === 'pu' ? Math.min(3, n0 + Math.floor(i / 5)) : k === 'win' ? n0 + Math.floor(i / 4) : k === 'lit' ? Math.min(14, Math.round(n0 * sc)) : k === 'safe' ? Math.min(60, Math.round(n0 * sc)) : k === 'dodge' ? Math.min(12, Math.round(n0 * sc)) : Math.round(n0 * sc);
+    let nn = k === 'combo' ? Math.min(10, Math.round(n0 * sc)) : k === 'explore' ? Math.min(9, n0 + Math.floor(i / 3)) : k === 'buy' ? Math.min(3, n0 + Math.floor(i / 4)) : k === 'fix' ? Math.min(3, n0 + Math.floor(i / 5)) : k === 'winS' || k === 'winH' ? n0 + Math.floor(i / 6) : k === 'litT' ? Math.min(45, Math.round(n0 * sc)) : k === 'drought' ? 1 : k === 'pu' ? Math.min(3, n0 + Math.floor(i / 5)) : k === 'win' ? n0 + Math.floor(i / 4) : k === 'lit' ? Math.min(14, Math.round(n0 * sc)) : k === 'safe' ? Math.min(st === 4 ? 35 : 30, Math.round(n0 * sc)) : k === 'dodge' ? Math.min(12, Math.round(n0 * sc)) : Math.round(n0 * sc);
     if (k === 'atp') nn = Math.round(nn / 50) * 50;
     out.push({k, a, n: nn, p: 0, base: S.total, t0: S.time, mx: 0});
   }
+  if (isAnimal() && S.lvl === 11 && !S.bossDone) out.push({k: 'boss', a: 0, n: 60, p: 0, base: S.total, t0: S.time, mx: 0});
   S.tasks = out;
 }
 const tActive = () => S.stage >= 2 && !(S.stage === 4 && (S.lvl >= 12 || quizPending()));
@@ -1051,6 +1197,8 @@ function tProg(q) {
   if (q.k === 'atp') p = Math.floor(S.total - q.base);
   else if (q.k === 'safe') p = Math.floor(S.time - Math.max(q.t0, S.lastDmg || 0));
   else if (q.k === 'lit') { q.mx = Math.max(q.mx, (S.plant || []).filter(L => L.lit).length); p = q.mx; }
+  else if (q.k === 'boss') p = S.bossDone ? q.n : Math.floor(S.bossT || 0);
+  else if (q.k === 'buy' && listOf() && !listOf().some(o => cnt(o.id) < maxOf(o))) p = q.n; /* nothing left to buy: the task cannot block */
   return Math.max(0, Math.floor(Math.min(p, q.n)));
 }
 const tText = q => t('tk_' + q.k).replace('{n}', q.n).replace('{f}', q.a && FNAME[q.a] ? FNAME[q.a][LI()] : '');
@@ -1083,7 +1231,7 @@ function progressTick(dt) {
   }
 }
 /* ================= HEALTH / POWER-UPS / FORAGING ================= */
-Object.assign(T.tr, {hpL:'can', buffs:'güçler', ko:'Bayıldın!', cellW:'hücre', limitNeed:'Sınır dolu: Yapışma proteinleri al', tk_pu:'{n} özel güç topla',
+Object.assign(T.tr, {hpL:'can', buffs:'güçler', ko:'Bayıldın!', cellW:'hücre', limitNeed:'Koloni kapasitesi dolu ({cap} hücre): Yapışma proteinleri al', tk_pu:'{n} özel güç topla',
 memEff:'Savaş gücünü düşürür', cdmgEff:'Savaş gücünü ve besin ATP\'sini düşürür',
 divText:'Artık iki hücresin ve birbirinden ayrılmıyorsunuz. Koloni aşamasına 400 ATP ile başlarsın.', colText:'16 hücrelik bir koloni oldun. Doku aşamasına 1.200 ATP ile başlarsın; hücrelerin artık görev paylaşacak.',
 tisText:'40 hücrelik, dokuları olan bir canlı oldun. Sıradaki aşama: organizma. Hayvan olursan 1.500, bitki olursan 250 ATP ile başlarsın.',
@@ -1094,7 +1242,7 @@ i_pu:['Özel güçler','10 saniyede bir haritada parlayan bir küre belirir ve 1
 i_puP:['Özel güçler','10 saniyede bir ekranda parlayan bir küre belirir ve 10 saniye sonra kaybolur. Üstüne tıklayarak topla.'],
 i_tasks:['Görevler','Artık görevlerle büyüyorsun: sağ alttaki görevlerin hepsini bitirince yeni hücreler eklenir. ATP market ve tamir için.'],
 i_limit:['Koloni sınırı','Görevler tamam ama kolonin sınırda. Büyümek için marketten Yapışma proteinleri al.']});
-Object.assign(T.en, {hpL:'health', buffs:'powers', ko:'Knocked out!', cellW:'cells', limitNeed:'Limit reached: buy Adhesion proteins', tk_pu:'Collect {n} power-ups',
+Object.assign(T.en, {hpL:'health', buffs:'powers', ko:'Knocked out!', cellW:'cells', limitNeed:'Colony capacity full ({cap} cells): buy Adhesion proteins', tk_pu:'Collect {n} power-ups',
 memEff:'Lowers combat power', cdmgEff:'Lowers combat power and food ATP',
 divText:'You are two cells now and you stay together. You start the colony stage with 400 ATP.', colText:'You are a colony of 16 cells. You start the tissue stage with 1,200 ATP; your cells will start sharing jobs.',
 tisText:'You are a 40-cell creature with tissues. Next: the organism. As an animal you start with 1,500 ATP, as a plant with 250.',
@@ -1124,14 +1272,15 @@ const prot = () => S.time < (S.invT || 0) || bon('shield');
 const puName = k => ([...PUS, ...PUP].find(p => p.k === k) || {n: [k, k]}).n[LI()];
 function hpHit(fr) { if (prot() || isPlant()) return; php -= fr; S.lastDmg = S.time; if (php <= 0 && !fight) knockout(); }
 function knockout() {
-  const lost = Math.floor(S.atp * 2 / 3 * lossF()); S.atp -= lost; php = 1; S.invT = S.time + 3; fight = null;
+  const lost = Math.floor(S.atp * 2 / 3 * lossF() * hookMul('ko', 1)); S.kos = (S.kos || 0) + 1; S.atp -= lost; php = 1; S.invT = S.time + 3; fight = null; S.bossT = 0;
   pop(S.x, S.y - me() - 44, `${t('ko')} −${lost.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')} ATP`, '#ff5b6e', 1); sfx('lose'); infoT('i_ko'); koFx();
 }
 function spawnPU() {
   const L = isPlant() ? PUP : PUS, d = L[Math.floor(R(0, L.length))]; let x, y, k = 0;
   if (isPlant()) { const v0 = Math.max(140, -POX / PZ + 70), v1 = Math.min(PW - 140, (VW - POX) / PZ - 70); x = R(v0, Math.max(v0 + 1, v1)); y = R(140, GY - 140); }
+  else if (puTaskOpen()) do { const a = R(0, 6.2832), r = R(260, 650); x = Math.max(120, Math.min(WW() - 120, S.x + Math.cos(a) * r)); y = Math.max(120, Math.min(WH() - 120, S.y + Math.sin(a) * r)); } while (vent && Math.hypot(x - vent.x, y - vent.y) < vent.sr + 90 && ++k < 40);
   else do { x = R(120, WW() - 120); y = R(120, WH() - 120); } while (vent && Math.hypot(x - vent.x, y - vent.y) < vent.sr + 90 && ++k < 40);
-  pu = {d, x, y, born: S.time}; infoT(isPlant() ? 'i_puP' : 'i_pu');
+  pu = {d, x, y, born: S.time, life: puTaskOpen() ? 15 : 10}; infoT(isPlant() ? 'i_puP' : 'i_pu');
 }
 function collectPU() {
   const d = pu.d, now = S.time;
@@ -1146,7 +1295,7 @@ function collectPU() {
 }
 function puUpdate(dt) {
   if (!pu) { puT -= dt; if (puT <= 0) spawnPU(); return; }
-  if (S.time - pu.born > 10) { puFx.push({x: pu.x, y: pu.y, c: pu.d.c, t: S.time, k: 'gone', plant: isPlant()}); spawnPU(); return; }
+  if (S.time - pu.born > (pu.life || 10)) { puFx.push({x: pu.x, y: pu.y, c: pu.d.c, t: S.time, k: 'gone', plant: isPlant()}); spawnPU(); return; }
   if (!isPlant() && touches(pu, 22)) collectPU();
 }
 function foeForage(f, dt, sp) {
@@ -1167,11 +1316,12 @@ $('#cardX').onclick = () => { $('#card').classList.remove('on'); cardTime = 0; }
 const toast = m => { $('#toast').textContent = m; $('#toast').classList.add('on'); toastT = 5; };
 const pop = (x, y, txt, col, big) => pops.push({x, y, txt, col, life: big ? 1.8 : 1.2, big});
 function earn(v, x, y, col, k) { S.atp += v; S.total += v; pop(x, y, '+' + v, col); sfx('eat', k); }
-function hurt(k, amt) { if (amt <= 0 || prot()) return; S.dmg[k] = Math.min(100, S.dmg[k] + amt); hpHit(amt * .012); }
-function hurtC(amt) { if (amt <= 0 || prot() || isPlant()) return; const f = S.stage === 2 ? 1 - .2 * c('ecm') : S.stage === 4 ? 1 - lim(.2 * ac('shell') + .15 * S.tis.protect, .85) : 1 - lim(.2 * tc('collagen') + .3 * S.tis.protect, .85); S.cdmg = Math.min(100, S.cdmg + amt * f); hpHit(amt * f * .012); }
+function hurt(k, amt) { if (amt <= 0 || prot()) return; S.dmg[k] = Math.min(100, S.dmg[k] + amt * hookMul('hurt', 1)); hpHit(amt * .012); }
+function hurtC(amt) { if (amt <= 0 || prot() || isPlant()) return; const f = S.stage === 2 ? 1 - .2 * c('ecm') : S.stage === 4 ? 1 - lim(.2 * ac('shell') + .15 * S.tis.protect, .85) : 1 - lim(.2 * tc('collagen') + .3 * S.tis.protect, .85); const hm = hookMul('hurt', 1); amt *= hm; S.cdmg = Math.min(100, S.cdmg + amt * f); hpHit(amt * f * .012); }
 function loseAtp(frac) { const st = Math.floor(S.atp * frac * lossF()); S.atp -= st; return st; }
 /* ================= UPDATE ================= */
 function update(dt) {
+  for (const f of HOOK.tick) f(dt);
   if (isPlant()) { updatePlant(dt); return; }
   S.time += dt; spin += dt * .12; colAng += dt * .25;
   zf += (ZS[S.stage] * (S.stage === 4 && endT >= 0 ? 1.6 : 1) - zf) * Math.min(1, dt * 1.5);
@@ -1268,10 +1418,10 @@ function update(dt) {
     let sp = 60;
     if (f.E) {
       if (dd < 650) { infoT('i_fight'); infoT('i_' + f.ty); }
-      sp = [0, 80, 90, 105, 140][S.stage];
+      sp = f.ty === 'boss' ? 150 : [0, 80, 90, 105, 140][S.stage];
       if (fight && fight.f === f) { f.vx *= .9; f.vy *= .9; }
-      else if (f.cool <= 0 && f.E > P * 1.1 && dd < 380) { f.vx = (S.x - f.x) / dd * sp; f.vy = (S.y - f.y) / dd * sp; }
-      else if (f.E < P * .9 && dd < 280) { f.vx = (f.x - S.x) / dd * sp; f.vy = (f.y - S.y) / dd * sp; }
+      else if (f.cool <= 0 && (f.ty === 'boss' ? dd < 950 : f.E > P * 1.1 && dd < 380)) { f.vx = (S.x - f.x) / dd * sp; f.vy = (S.y - f.y) / dd * sp; }
+      else if (f.E < P * .9 && dd < 280 && f.ty !== 'boss') { f.vx = (f.x - S.x) / dd * sp; f.vy = (f.y - S.y) / dd * sp; }
       else if (!foeForage(f, dt, sp) && Math.random() < dt * .5) { const a = R(0, 6.28); f.vx = Math.cos(a) * 35; f.vy = Math.sin(a) * 35; }
     }
     if (f.ty === 'phage') {
@@ -1376,6 +1526,7 @@ function update(dt) {
       }
     }
   }
+  for (const f of HOOK.after) f(dt);
   feedback(dt);
 }
 /* ================= DRAW ================= */
@@ -1482,14 +1633,16 @@ function drawTissue() {
   if (S.time - bornT < .6) { ctx.strokeStyle = `rgba(126,224,160,${1 - (S.time - bornT) / .6})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, R0 + 14, 0, 7); ctx.stroke(); }
 }
 function badge(f) {
-  const P = power(), col = f.E < P * .9 ? '#7ee0a0' : f.E > P * 1.1 ? '#ff5b6e' : '#ffd54a', y = f.y - f.r - 16, s = [0, 1, 1.25, 1.6, 1.8][S.stage];
+  const P = power(), weak = f.E < P * .9, strong = f.E > P * 1.1, col = weak ? colWeak() : strong ? colStrong() : '#ffd54a', y = f.y - f.r - 16, s = [0, 1, 1.25, 1.6, 1.8][S.stage];
   ctx.fillStyle = 'rgba(4,26,34,.85)'; ctx.strokeStyle = col; ctx.lineWidth = 2.5 * s; ctx.beginPath(); ctx.arc(f.x, y, 13 * s, 0, 7); ctx.fill(); ctx.stroke();
   ctx.fillStyle = col; ctx.font = `700 ${Math.round((f.E > 99 ? 11 : 13) * s)}px Nunito, sans-serif`; ctx.textAlign = 'center'; ctx.fillText(f.E, f.x, y + 4.5 * s);
+  if (PREF.cb && (weak || strong)) { ctx.font = `800 ${Math.round(12 * s)}px Nunito, sans-serif`; ctx.fillText(strong ? '▲' : '▼', f.x, y - 15 * s); }
 }
 function bar(x, y, w, v, col) { const h = 7 / Z(); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x - w / 2, y, w, h); ctx.fillStyle = col; ctx.fillRect(x - w / 2, y, w * Math.max(0, v), h); }
 function drawFoe(f) {
   if (f.ty === 'anom' || f.ty === 'rival') { drawFoe2(f); if (f.E) badge(f); return; }
   if (f.ty === 'phage') { drawPhage(f); return; }
+  if (f.ty === 'boss') { drawBoss(f); return; }
   ctx.save();
   if (f.ty === 'virus') {
     ctx.strokeStyle = '#ff4f81'; ctx.lineWidth = 2;
@@ -1598,22 +1751,23 @@ function draw() {
   for (const f of foods) drawFood(f);
   for (const f of foes) drawFoe(f);
   drawNeedles(); drawPU();
+  const skF = skinFilter(); if (skF) ctx.filter = skF;
   if (S.stage === 1) {
     const r = cellR();
     if (divAnim >= 0) { const k = Math.min(1, divAnim / 2), off = r * 1.15 * k * k, rr = r * (1 - .18 * k); drawCell(S.x - off, S.y, rr, S.time); drawCell(S.x + off, S.y, rr, S.time + 1.7); }
     else drawCell(S.x, S.y, r * introK(), S.time);
   } else if (S.stage === 2) { if (!colCells.length) layout(); drawColony(); drawInf(); }
   else if (S.stage === 3) drawTissue(); else drawAnimal();
+  if (skF) ctx.filter = 'none';
   if (fight) { const f = fight.f; bar(f.x, f.y + f.r + 10, Math.max(60, f.r * 2), fight.eh / fight.emax, '#ff5b6e'); }
-  { const hv = php; if (hv < 1) bar(S.x, S.y - me() - 30 / z, Math.max(60, me() * 1.6), hv, hv < .3 ? '#ff5b6e' : '#7ee0a0'); }
+  { const hv = php; if (hv < 1) bar(S.x, S.y - me() - 30 / z, Math.max(60, me() * 1.6), hv, hv < .3 ? colStrong() : colWeak()); }
   if (prot()) { ctx.strokeStyle = bon('shield') ? 'rgba(159,227,255,.85)' : `rgba(255,255,255,${.4 + .4 * Math.sin(S.time * 20)})`; ctx.lineWidth = 3 / z; ctx.beginPath(); ctx.arc(S.x, S.y, me() + 18, 0, 7); ctx.stroke(); }
   ctx.textAlign = 'center';
-  drawFx();
+  drawFx(); for (const f of HOOK.world) f();
   for (const q of pops) { ctx.globalAlpha = Math.min(1, q.life * 1.5); ctx.fillStyle = q.col; ctx.font = `600 ${Math.round((q.big ? 24 : 18) / z)}px Fredoka, Nunito, sans-serif`; ctx.fillText(q.txt, q.x, q.y); }
   ctx.globalAlpha = 1;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const v = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * .35, VW / 2, VH / 2, Math.max(VW, VH) * .75);
-  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,10,15,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, VW, VH);
+  vignette(ctx, VW, VH);
   if (playing) { drawArrows(); drawWarns(); }
   drawScreenFx();
 }
@@ -1625,7 +1779,7 @@ function drawMini() {
   for (const z of zones) { mx.fillStyle = `rgba(${ZC[z.ty]},${.35 * (z.al || 0)})`; mx.beginPath(); mx.arc(z.x * sx, z.y * sy, z.r * sx, 0, 7); mx.fill(); }
   for (const q of foods) { mx.fillStyle = FOOD[q.k].c; mx.fillRect(q.x * sx - 2, q.y * sy - 2, 4, 4); }
   const P = power();
-  for (const f of foes) { if (f.ty === 'bactc') continue; mx.fillStyle = f.E ? (f.E < P * .9 ? '#7ee0a0' : f.E > P * 1.1 ? '#ff5b6e' : '#ffd54a') : f.ty === 'phage' ? (S.virusHit ? '#8a9aa0' : '#ff2a6a') : f.ty === 'virus' ? '#ff4f81' : '#ff3b4e'; mx.beginPath(); mx.arc(f.x * sx, f.y * sy, f.E ? 5 : f.ty === 'phage' ? (S.virusHit ? 3 : 5 + 1.5 * Math.sin(S.time * 8)) : f.r > 30 ? 7 : 3, 0, 7); mx.fill(); }
+  for (const f of foes) { if (f.ty === 'bactc') continue; mx.fillStyle = f.E ? (f.E < P * .9 ? colWeak() : f.E > P * 1.1 ? colStrong() : '#ffd54a') : f.ty === 'phage' ? (S.virusHit ? '#8a9aa0' : '#ff2a6a') : f.ty === 'virus' ? '#ff4f81' : '#ff3b4e'; mx.beginPath(); mx.arc(f.x * sx, f.y * sy, f.E ? 5 : f.ty === 'phage' ? (S.virusHit ? 3 : 5 + 1.5 * Math.sin(S.time * 8)) : f.r > 30 ? 7 : 3, 0, 7); mx.fill(); }
   const z = Z(); mx.strokeStyle = 'rgba(255,255,255,.5)'; mx.lineWidth = 2; mx.strokeRect((S.x - VW / 2 / z) * sx, (S.y - VH / 2 / z) * sy, VW / z * sx, VH / z * sy);
   mx.fillStyle = '#ff8a65'; mx.beginPath(); mx.arc(S.x * sx, S.y * sy, 6, 0, 7); mx.fill();
 }
@@ -1812,7 +1966,7 @@ function drawPlant() {
   if (S.time - bornT < .9) { ctx.strokeStyle = `rgba(80,200,120,${1 - (S.time - bornT) / .9})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(700, GY - 120, 80 + (S.time - bornT) * 260, 0, 7); ctx.stroke(); }
   ctx.textAlign = 'center';
   drawPU(true);
-  drawFx();
+  drawFx(); for (const f of HOOK.world) f();
   for (const q of pops) { ctx.globalAlpha = Math.min(1, q.life * 1.5); ctx.fillStyle = q.col; ctx.font = `700 ${q.big ? 34 : 22}px Fredoka, Nunito, sans-serif`; ctx.fillText(q.txt, q.x, q.y); }
   ctx.globalAlpha = 1;
   if (drOn) { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = 'rgba(255,140,40,.14)'; ctx.fillRect(0, 0, VW, VH); ctx.fillStyle = '#b4501a'; ctx.font = '600 22px Fredoka, Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(t('drought'), VW / 2, 92); }
@@ -1958,6 +2112,7 @@ function drawBG(key, tm, cx, cy, opt = {}) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (!opt.plant) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, bgRgb(C.top)); g.addColorStop(1, bgRgb(C.bot)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   ctx.save();
+  if (PREF.quality === 'low') { ctx.restore(); return; }
   if (opt.plant) silPlant(key, tm, W, opt.gy); else silLayer(key, tm, cx, cy, W, H, C);
   ctx.lineCap = 'round';
   /* extra details: drawn in screen space, so the cell's movement never moves them; slow and faint so they stay in the background */
@@ -1997,8 +2152,7 @@ function drawBG(key, tm, cx, cy, opt = {}) {
       const x = hsh(i + 100) * W + Math.sin(tm * .15 + i) * 18, y = hsh(i + 101) * H + Math.cos(tm * .12 + i) * 18;
       const tw = Math.max(0, Math.sin(tm * (.4 + hsh(i + 102) * .6) + i * 3)), r = 2 + hsh(i + 103) * 2.5;
       if (tw < .05) continue;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 6); g.addColorStop(0, bgRgb(col, .3 * tw)); g.addColorStop(1, bgRgb(col, 0));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 6, 0, 7); ctx.fill();
+      ctx.globalAlpha = .3 * tw; ctx.drawImage(glowSpr(col), x - r * 6, y - r * 6, r * 12, r * 12); ctx.globalAlpha = 1;
       ctx.fillStyle = bgRgb([255, 255, 255], .45 * tw); ctx.beginPath(); ctx.arc(x, y, r * .5, 0, 7); ctx.fill();
     }
   }
@@ -2093,8 +2247,7 @@ function drawMenu(now) {
     finally { ctx = c0; S.time = st; heading = hd; S.dmg.mem = dm; ctx.globalAlpha = 1; }
   }
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const v = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * .35, VW / 2, VH / 2, Math.max(VW, VH) * .75);
-  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,10,15,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, VW, VH);
+  vignette(ctx, VW, VH);
 }
 function menuUI() {
   $$('#mNav [data-tab]').forEach(b => b.classList.toggle('on-b', b.dataset.tab === menuTab));
@@ -2103,7 +2256,7 @@ function menuUI() {
   $('#bgPrev').innerHTML = Object.keys(BGT).map(k => `<button data-bgk="${k}" class="${cur === k ? 'on-b' : ''}">${BGT[k].n[LI()]}</button>`).join('');
   $('#bgOpts').innerHTML = BGD.map(k => `<button data-bgo="${k}" class="opt ${bgd[k] ? 'on-b' : ''}" aria-pressed="${!!bgd[k]}"><b>${t('bg_' + k)}</b><span>${t('bgd_' + k)}</span><i>${bgd[k] ? t('on') : t('off')}</i></button>`).join('');
   for (const id of ['lTR', 'lEN', 'bMusic', 'bSfx', 'bCards']) { const s = $('#' + id), m = $('#m_' + id); if (s && m) { m.textContent = s.textContent; m.classList.toggle('on-b', s.classList.contains('on-b')); } }
-  $('#bNew').hidden = !(S.time > 1 && !S.done); $('#saveCode').placeholder = t('savePh');
+  $('#bNew').hidden = !(S.time > 1 && !S.done); $('#saveCode').placeholder = t('savePh'); setUI();
   $('#bFsM').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>${document.fullscreenElement ? t('fsExit') : t('fsBtn')}`;
 }
 $('#mNav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; menuTab = b.dataset.tab; sfx('buy'); menuUI(); });
@@ -2115,7 +2268,7 @@ $('#mTab').addEventListener('click', e => {
 });
 function goMenu() {
   save(); playing = false; winCr = null; fight = null; menuBg = null;
-  $$('#top,#dmg,#act,#mm').forEach(e => e.hidden = true); $('#card').classList.remove('on'); $('#toast').classList.remove('on');
+  $$('#top,#dmg,#act,#mm,#goal').forEach(e => e.hidden = true); $('#card').classList.remove('on'); $('#toast').classList.remove('on');
   openOv('#start'); applyLang();
 }
 function envCheck() {
@@ -2140,7 +2293,7 @@ function drawPU(plant) {
     ctx.restore();
   }
   if (!pu || (!!plant !== isPlant())) return;
-  const age = S.time - pu.born, life = Math.max(0, 1 - age / 10), c0 = pu.d.c, x1 = Math.min(1, age / .55) - 1;
+  const age = S.time - pu.born, life = Math.max(0, 1 - age / (pu.life || 10)), c0 = pu.d.c, x1 = Math.min(1, age / .55) - 1;
   const sc = age < .55 ? 1 + 2.7 * x1 ** 3 + 1.7 * x1 ** 2 : 1, bob = Math.sin(S.time * 3) * 6, pl = 1 + .1 * Math.sin(S.time * 6);
   const al = life < .25 ? .55 + .45 * Math.sin(S.time * (14 + (.25 - life) * 60)) : 1;
   ctx.save(); ctx.translate(pu.x, pu.y); ctx.scale(s0, s0);
@@ -2169,10 +2322,10 @@ const U = () => isPlant() ? 1 : 1 / Z();
 const myPos = () => isPlant() ? {x: 700, y: 430} : {x: S.x, y: S.y};
 const myRad = () => isPlant() ? 130 : me() + 20;
 const shX = () => shakeA ? (Math.random() - .5) * 2 * shakeA : 0;
-const shake = a => { shakeA = Math.max(shakeA, a); };
-const flash = (c, a) => { flashC = c; flashA = Math.max(flashA, a); };
+const shake = a => { if (!PREF.calm) shakeA = Math.max(shakeA, a); };
+const flash = (c, a) => { flashC = c; flashA = Math.max(flashA, PREF.calm ? a * .25 : a); };
 function burst(x, y, cols, n, spd, life, size, shape) {
-  const u = U();
+  const u = U(); if (PREF.quality === 'low') n = Math.ceil(n / 2);
   for (let i = 0; i < n; i++) { const a = R(0, 6.2832), v = spd * R(.35, 1) * u; fx.push({k: 'p', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: life * R(.7, 1.1), max: life, c: Array.isArray(cols) ? cols[i % cols.length] : cols, s: size * R(.6, 1.3) * u, sh: shape || 'dot', rot: R(0, 6), vr: R(-8, 8)}); }
 }
 function ring(x, y, col, r1, life, w, delay = 0) { const u = U(); fx.push({k: 'r', x, y, r1: r1 * u, life: life + delay, max: life, c: col, w: w * u}); }
@@ -2206,8 +2359,7 @@ function drawFx() {
       const q = 1 - f.life / f.max, e = 1 - (1 - q) ** 3;
       ctx.globalAlpha = 1 - q; ctx.strokeStyle = f.c; ctx.lineWidth = f.w * (1 - q * .7); ctx.beginPath(); ctx.arc(f.x, f.y, f.r1 * e, 0, 7); ctx.stroke();
     } else if (f.k === 'o') {
-      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.s * 3); g.addColorStop(0, '#fff8d0'); g.addColorStop(.35, f.c); g.addColorStop(1, f.c + '00');
-      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.s * 3, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1; ctx.drawImage(glowSpr(hexRgb(f.c), 1), f.x - f.s * 3, f.y - f.s * 3, f.s * 6, f.s * 6);
     } else if (f.k === 'a') {
       const q = 1 - f.life / f.max, env = Math.sin(q * Math.PI);
       ctx.save(); ctx.translate(P0.x, P0.y); ctx.rotate(q * 3);
@@ -2234,6 +2386,7 @@ function cineP() {
 }
 function drawScreenFx() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  for (const f of HOOK.screen) f();
   if (playing && S.stage === 2 && !S.virusHit) phageWarn();
   const cp = cineP();
   if (cp >= 0) {
@@ -2284,7 +2437,7 @@ function showBanner(kick, title, sub, gold) {
   b.classList.toggle('gold', gold === true); b.classList.toggle('red', gold === 'red'); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
 }
 const irisEl = $('#iris');
-function irisGo(mid) { if (irisS) return; irisS = {t0: performance.now() / 1000, mid, done: false}; irisEl.hidden = false; irisTick(performance.now()); }
+function irisGo(mid) { if (PREF.calm) { mid(); return; } if (irisS) return; irisS = {t0: performance.now() / 1000, mid, done: false}; irisEl.hidden = false; irisTick(performance.now()); }
 function irisTick(now) {
   if (!irisS) return;
   const e = now / 1000 - irisS.t0, M = Math.hypot(VW, VH) / 2 + 40;
@@ -2348,13 +2501,13 @@ function silDeep(tm, cx, cy, W, H, C) {
   ctx.fillStyle = mid; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 20) ctx.lineTo(x, H - 28 - 20 * Math.abs(Math.sin((x + cx * .08) * .008))); ctx.lineTo(W, H); ctx.fill();
 }
 /* ================= v0.8: colony division limit ================= */
-Object.assign(T.tr, {divLeft:'Bölünme hakkı: {n} (sınır {c} hücre)', capUp:'Bölünme sınırını {n} artırmak için bunları yap:', capPop:'+{n} bölünme hakkı', capK:'Sınır arttı', capSub:'Her bölünme yine ATP ister', fsExit:'Tam ekrandan çık',
+Object.assign(T.tr, {divLeft:'Bölünme hakkı: {n} (görevlerle {c} hücreye kadar)', capUp:'Bölünme hakkını {n} artırmak için bunları yap:', capPop:'+{n} bölünme hakkı', capK:'Bölünme hakkı arttı', capSub:'Her bölünme yine ATP ister', fsExit:'Tam ekrandan çık',
 i_tasks:['Görevler','Kolonide her bölünme ATP ister ve bölünme hakkın sınırlıdır. Sağ alttaki görevleri bitirince sınır 4 hücre artar. Dokuda ise her büyüme için görevler ve ATP birlikte gerekir.'],
-i_limit:['Koloni sınırı','Kolonin yapışma sınırında. Daha fazla hücre için marketten Yapışma proteinleri al.'],
+i_limit:['Koloni kapasitesi','Kolonin kapasitesi doldu: hücreler daha fazla bir arada duramıyor. Kapasiteyi artırmak için marketten Yapışma proteinleri al.'],
 how5:'Kolonide bölünmek için ATP ve bölünme hakkı gerekir; görevleri bitirmek sınırı 4 hücre artırır. Dokuda her büyüme için görevler ve ATP gerekir. İkisinde de Bölün (B) düğmesine basarsın. Organizmada görevler seni seviye atlatır.'});
-Object.assign(T.en, {divLeft:'Divisions left: {n} (limit {c} cells)', capUp:'Do these to raise the division limit by {n}:', capPop:'+{n} divisions', capK:'Limit raised', capSub:'Each division still costs ATP', fsExit:'Exit fullscreen',
+Object.assign(T.en, {divLeft:'Divisions left: {n} (up to {c} cells from tasks)', capUp:'Do these to earn {n} more divisions:', capPop:'+{n} divisions', capK:'More divisions', capSub:'Each division still costs ATP', fsExit:'Exit fullscreen',
 i_tasks:['Tasks','In the colony every division costs ATP and your divisions are limited. Finish the tasks at the bottom right to raise the limit by 4 cells. In the tissue stage, each growth needs both the tasks and ATP.'],
-i_limit:['Colony limit','Your colony is at its adhesion limit. Buy Adhesion proteins in the market for more cells.'],
+i_limit:['Colony capacity','Your colony is at capacity: the cells cannot hold together in bigger numbers. Buy Adhesion proteins in the market to raise it.'],
 how5:'In the colony, dividing needs ATP and a free division; finishing tasks raises the limit by 4 cells. In the tissue stage each growth needs the tasks and ATP. In both, press Divide (B). In the organism stage, tasks level you up.'});
 function capUp() {
   const g0 = S.ccap; S.ccap = Math.min(MAXC, S.ccap + 4); const txt = t('capPop').replace('{n}', S.ccap - g0);
@@ -2377,7 +2530,7 @@ function phageHit(f) {
   const N = S.cells, k = Math.max(0, Math.min(1 + Math.floor(Math.random() * 3), N - 2)), m = Math.max(1, k), idx = [];
   for (let j = N - m; j < N; j++) idx.push(j);
   idx.sort((a, b) => Math.hypot(colCells[a].x - f.x, colCells[a].y - f.y) - Math.hypot(colCells[b].x - f.x, colCells[b].y - f.y));
-  inf = {t: 0, idx, k, end: 1.3 * (m - 1) + 2.8};
+  inf = {t: 0, idx, k, end: 1.3 * (m - 1) + 2.8}; S.infPend = k;
   sfx('lose'); flash('#ff2a6a', .4); shake(10); ring(f.x, f.y, '#ff2a6a', 160, .7, 6); burst(f.x, f.y, ['#ff4f6e', '#c0144a'], 14, 200, .8, 5, 'shard');
   showBanner(t('infK'), t('infT'), t('infS'), 'red'); save();
 }
@@ -2387,7 +2540,7 @@ function infUpdate(dt) {
   for (const j of inf.idx) { const p = colCells[j]; if (!p) continue; burst(p.x, p.y, ['#ff4f6e', '#b03060', '#ffd0dc'], 14, 260, 1, 6); ring(p.x, p.y, '#ff4f6e', 90, .6, 4); if (inf.k) burst(p.x, p.y, '#ff2a6a', 4, 340, 1.2, 6, 'shard'); }
   if (inf.k > 0) { S.cells -= inf.k; layout(); pop(S.x, S.y - colR - 30, t('died').replace('{n}', inf.k), '#ff5b6e', 1); sfx('hurt'); shake(8); flash('#ff2a6a', .25); }
   showBanner(t('immK'), inf.k ? t('immT') : t('survived'), t('immS'), true);
-  inf = null; save(); hud();
+  inf = null; delete S.infPend; save(); hud();
 }
 function drawInf() {
   if (!inf) return;
@@ -2470,6 +2623,7 @@ function joyShow() {
   knobEl.style.transform = `translate(${joy.dx}px, ${joy.dy}px)`;
 }
 cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' && !PREF.tapGo && playing && !isPlant() && e.clientY < VH * .5) { e.stopImmediatePropagation(); return; }
   if (e.pointerType !== 'touch' || !playing || paused || isPlant() || e.clientY < VH * .5) return;
   e.stopImmediatePropagation(); e.preventDefault();
   joy = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0};
@@ -2477,6 +2631,7 @@ cv.addEventListener('pointerdown', e => {
   target.x = S.x; target.y = S.y; joyShow();
 }, {capture: true});
 cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' && !joy && !PREF.tapGo && !isPlant()) { e.stopImmediatePropagation(); return; }
   if (!joy || e.pointerId !== joy.id) return;
   e.stopImmediatePropagation();
   let dx = e.clientX - joy.x, dy = e.clientY - joy.y; const d = Math.hypot(dx, dy);
@@ -2532,6 +2687,7 @@ function hud() {
   $('#reqList').innerHTML = rq.map(([l, ok, f]) => `<li class="${f === 'h' ? 'h' : ok ? 'ok' : ''}">${l}</li>`).join('');
   $('#bDiv').disabled = !rq.every(r => r[1] || r[2]) || divAnim >= 0 || endT >= 0 || (S.stage === 2 && S.cells >= MAXC) || (S.stage === 3 && S.cells >= MAXT) || (S.stage === 4 && S.evo >= 3) || (S.stage === 3 && !tasksDone()) || (S.stage === 2 && S.cells >= (S.ccap ?? S.cells));
   if ($('#market').classList.contains('on')) $('#mAtp').textContent = fmt(S.atp) + ' ATP';
+  goalUpd(rq); xrowUpd();
 }
 const ICON = {
   ribo: '<circle cx="16" cy="20" r="5"/><circle cx="27" cy="16" r="5"/><circle cx="24" cy="28" r="5"/>',
@@ -2559,9 +2715,9 @@ Object.assign(ICON, {fin: '<path d="M6 22q16-14 32 0q-16 14-32 0z"/>', jaw: '<pa
 function market() {
   $('#mAtp').textContent = fmt(S.atp) + ' ATP';
   $('#mGrid').innerHTML = listOf().map(o => {
-    const k = cnt(o.id), mx2 = maxOf(o), p = price(o), lockC = o.cells && S.cells < o.cells, lockReq = o.req && cnt(o.req[0]) < o.req[1], lock = lockC || lockReq, full = k >= mx2;
+    const k = cnt(o.id), mx2 = maxOf(o), p = price(o), lockC = o.cells && S.cells < o.cells, lockReq = o.req && cnt(o.req[0]) < o.req[1], lockX = HOOK.lock.map(f => f(o)).find(Boolean), lock = lockC || lockReq || !!lockX, full = k >= mx2;
     const rq = o.req && (OM[o.req[0]].sh || OM[o.req[0]].n[LI()]);
-    const btn = full ? t('maxed') : lockC ? `${t('needs')}: ${o.cells} ${t('cellsNeed')}` : lockReq ? `${t('needs')}: ${rq}${o.req[1] > 1 ? ' ×' + o.req[1] : ''}` : `${t('buy')} · ${fmt(p)} ATP`;
+    const btn = full ? t('maxed') : lockX ? lockX : lockC ? `${t('needs')}: ${o.cells} ${t('cellsNeed')}` : lockReq ? `${t('needs')}: ${rq}${o.req[1] > 1 ? ' ×' + o.req[1] : ''}` : `${t('buy')} · ${fmt(p)} ATP`;
     return `<div class="oc ${lock ? 'lock' : ''}"><svg viewBox="0 0 44 44" fill="${o.c}" stroke="${o.c}">${ICON[o.id] || ''}</svg>
       <h3>${o.n[LI()]} <span class="cnt">${k}/${mx2}</span></h3><span class="cat" style="background:${CATC[o.cat]}66">${t('c_' + o.cat)}</span><p>${o.e[LI()]}</p><span class="meta">${o.up ? `${t('upkeep')}: −${o.up}` : ''}${o.grow ? (o.up ? ' · ' : '') + (S.stage === 4 ? t('growEvo') : t('growMax').replace('{n}', growStep())) : ''}</span>
       <button data-buy="${o.id}" ${full || lock || S.atp < p ? 'disabled' : ''}>${btn}</button></div>`;
@@ -2603,6 +2759,7 @@ function end(kind) {
   if (kind === 1) S.divided = true; else if (kind === 2) S.colDone = true; else if (kind === 3) S.tisDone = true; else S.done = true;
   const m = Math.floor(S.time / 60), s = Math.floor(S.time % 60), cr = kind === 4 ? creature() : null;
   if (cr && !colSet.includes(cr.id)) colSet.push(cr.id);
+  for (const f of HOOK.end) f(kind, cr);
   save();
   $('#wT').textContent = cr ? t('became').replace('{n}', cr.n[LI()]) : t(['', 'divided', 'colDone', 'tisDone'][kind]);
   if (cr) {
@@ -2644,7 +2801,7 @@ $('#dmg').addEventListener('click', e => {
   if (k === 'col') { S.rep += S.cdmg; S.cdmg = 0; if (isPlant()) S.plant.forEach(L => { if (L.hp < .95) taskEv('repair'); L.hp = 1; }); } else { S.rep += S.dmg[k]; S.dmg[k] = 0; }
   if (isPlant()) pop(700, 620, t('repair') + ' ✓', '#2f8f4f'); else pop(S.x, S.y - me() - 10, t('repair') + ' ✓', '#7ee0a0'); sfx('repair'); if (!isPlant()) taskEv('fix'); hud(); save();
 });
-const newGame = () => { S = fresh(); zf = 1; resetWorld(); save(); };
+const newGame = () => { S = fresh(); for (const f of HOOK.newGame) f(); zf = 1; resetWorld(); save(); };
 const begin = () => {
   auInit();
   if (S.done) newGame(); else if (S.divided && S.stage === 1) startColony(); else if (S.colDone && S.stage === 2) startTissue();
@@ -2703,17 +2860,858 @@ function drawPreview(now) {
   pvx.setTransform(1, 0, 0, 1, 0, 0); pvx.fillStyle = '#0b3442'; pvx.fillRect(0, 0, 240, 240);
   try { drawTrail(pvTrail, now); drawCell(x, y, 36, now); } finally { ctx = c0; S.time = st; heading = hd; }
 }
+/* ================= v1.3: clearer goals, fairer tasks, what's new ================= */
+const VER = '2.0';
+Object.assign(T.tr, {gNext:'Sıradaki', g_div:'Bölün (B)!', g_grow:'Büyü (B)!', g_atp:'{n} ATP topla, sonra bölün', g_tasks:'Görevleri bitir ({d}/{t})', g_cap:'Görevleri bitir ({d}/{t}): +{n} bölünme hakkı',
+  g_adh:'Kapasite dolu: marketten Yapışma proteinleri al', g_inf:'Enfeksiyon geçiyor…', g_lvl:'Seviye {n} için görevleri bitir ({d}/{t})', g_need:'Gerekli: {x}', g_fix:'Koloni hasarını tamir et', g_choice:'Bir doku seç', g_quiz:'Evrim sorusunu cevapla',
+  newsT:'Yenilikler', newsOk:'Tamam'});
+Object.assign(T.en, {gNext:'Next', g_div:'Divide (B)!', g_grow:'Grow (B)!', g_atp:'Gather {n} ATP, then divide', g_tasks:'Finish the tasks ({d}/{t})', g_cap:'Finish the tasks ({d}/{t}): +{n} divisions',
+  g_adh:'Capacity full: buy Adhesion proteins in the market', g_inf:'Infection in progress…', g_lvl:'Finish the tasks for level {n} ({d}/{t})', g_need:'Needed: {x}', g_fix:'Repair the colony damage', g_choice:'Choose a tissue', g_quiz:'Answer the evolution question',
+  newsT:"What's new", newsOk:'OK'});
+const puTaskOpen = () => !isPlant() && tActive() && (S.tasks || []).some(q => q.k === 'pu' && tProg(q) < q.n);
+/* a save made in the middle of an infection still loses its cells */
+if (S.infPend) { S.cells = Math.max(2, S.cells - S.infPend); delete S.infPend; }
+const fillT = (k, o) => Object.keys(o).reduce((s, x) => s.replace('{' + x + '}', o[x]), t(k));
+function taskCount() { const q = S.tasks || []; return {d: q.filter(x => tProg(x) >= x.n).length, t: q.length}; }
+function goalText(rq) {
+  if (endT >= 0 || divAnim >= 0) return '';
+  const tc = taskCount(), cost = S.stage === 2 ? costC() : S.stage === 3 ? costT() : 0;
+  if (S.stage === 1 && endoB) return t('g_endo');
+  if (S.stage === 1) { const miss = rq.find(r => !r[1]); return miss ? fillT('g_need', {x: miss[0]}) : t('g_div'); }
+  if (S.stage === 2) {
+    if (S.cells >= MAXC) return '';
+    if (inf) return t('g_inf');
+    if (S.cells >= (S.ccap ?? S.cells)) return tc.t ? fillT('g_cap', {d: tc.d, t: tc.t, n: Math.min(4, MAXC - S.ccap)}) : '';
+    if (S.cells >= limitC()) return t('g_adh');
+    if (S.cdmg >= 50) return t('g_fix');
+    return S.atp < cost ? fillT('g_atp', {n: fmt(cost)}) : t('g_div');
+  }
+  if (S.stage === 3) {
+    if (S.cells >= MAXT) return '';
+    if (choicePending()) return t('g_choice');
+    if (tc.d < tc.t) return fillT('g_tasks', tc);
+    if (S.cdmg >= 50) return t('g_fix');
+    return S.atp < cost ? fillT('g_atp', {n: fmt(cost)}) : t('g_grow');
+  }
+  if (S.lvl >= 12) return '';
+  if (quizPending()) return t('g_quiz');
+  return tc.t ? fillT('g_lvl', {n: (S.lvl || 0) + 1, d: tc.d, t: tc.t}) : '';
+}
+let goalLast = '';
+function goalUpd(rq) {
+  const g = goalText(rq), el = $('#goal');
+  el.hidden = !g || !playing;
+  if (g !== goalLast) { goalLast = g; $('#goalT').textContent = g; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+}
+/* what's new: shown once to returning players after an update */
+const NEWS = {tr: [
+  'Oyun modları: Hikâye, Zor, Zamana karşı, Serbest ve her gün herkese aynı dünyada Günlük meydan okuma',
+  'Menü → İlerleme: evrim puanı (EP) ile laboratuvar geliştirmeleri ve hücre renkleri, 17 başarım, evrim ağacı, ansiklopedi',
+  'Oyun sonunda paylaşılabilir evrim kartı, klavye (WASD/oklar) ve gamepad desteği, tehlikede değişen müzik, Ayarlar\'da "Hata bildir"',
+  'Yeni oyuncular için 3 kartlık kısa "nasıl oynanır" anlatımı (oyun 5 saniye sonra durur, İleri ile geçilir)',
+  'Endosimbiyoz: ilk mitokondrin artık yakaladığın mor bir bakteri',
+  'Koloni dizilişi (Küme, Halka, Zincir) ve kural dışı hücre',
+  'Doku aşamasında organ bulmacası, atılma, mürekkep ve ısırma yetenekleri',
+  'Organizma aşamasında dev avcı, habitatlara özel fizik ve rastgele olaylar',
+  'Bitki yolunda mevsimler, arılar ve tohum kozaları',
+  'Ayarlar: dokunarak gitme, grafik kalitesi, 30 FPS, sakin mod, büyük yazı, renk körü modu, ses düzeyleri, 3 kayıt yuvası'],
+en: [
+  'Game modes: Story, Hard, Time attack, Sandbox and a Daily challenge with the same world for everyone',
+  'Menu → Progress: evolution points (EP) for lab upgrades and cell colours, 17 achievements, evolution tree, encyclopedia',
+  'A shareable evolution card at the end, keyboard (WASD/arrows) and gamepad support, music that reacts to danger, "Report a bug" in Settings',
+  'A short 3-card "how to play" for new players (the game pauses after 5 seconds; tap Next to go on)',
+  'Endosymbiosis: your first mitochondrion is now a purple bacterium you catch',
+  'Colony formations (Cluster, Ring, Chain) and the rogue cell',
+  'Organ puzzle in the tissue stage, plus dash, ink and bite abilities',
+  'A giant predator, habitat physics and random events in the organism stage',
+  'Seasons, bees and seed pods on the plant path',
+  'Settings: tap to move, graphics quality, 30 FPS, calm mode, large text, colour-blind mode, volume sliders, 3 save slots']};
+function newsOpen() {
+  const L = NEWS[lang] || NEWS.tr; if (!L.length) return;
+  $('#newsH').textContent = `${t('newsT')} · v${VER}`; $('#newsL').innerHTML = L.map(x => `<li>${x}</li>`).join(''); $('#newsOk').textContent = t('newsOk');
+  $('#news').hidden = false;
+}
+$('#newsOk').onclick = () => { $('#news').hidden = true; PREF.seenVer = VER; savePrefs(); };
+/* ================= SETTINGS: controls, graphics, accessibility, volume, save slots, error log ================= */
+Object.assign(T.tr, {sControls:'Kontroller', sGfx:'Grafik', sAccess:'Erişilebilirlik', sVol:'Ses seviyesi', sSlot:'Kayıt yuvası', sErr:'Hata kaydı',
+  sTapGo:'Telefonda üst yarıya dokununca git', sQual:'Kalite', sQhigh:'Yüksek', sQlow:'Düşük', sFps:'Kare hızı', sCalm:'Hareketi azalt', sBig:'Büyük yazı', sCb:'Renk körlüğüne uygun renkler',
+  vMus:'Müzik', vSfx:'Efektler', slotN:'Yuva {n}', slotEmpty:'boş', slotNote:'Yuva değiştirince oyun o yuvadaki kayıtla yeniden açılır.',
+  errCopy:'Hata kaydını kopyala ({n})', errNone:'Kayıtlı hata yok.', errDone:'Kopyalandı. Hata bildirirken yapıştırabilirsin.', on:'açık', off:'kapalı'});
+Object.assign(T.en, {sControls:'Controls', sGfx:'Graphics', sAccess:'Accessibility', sVol:'Volume', sSlot:'Save slot', sErr:'Error log',
+  sTapGo:'Phone: tap the top half to move there', sQual:'Quality', sQhigh:'High', sQlow:'Low', sFps:'Frame rate', sCalm:'Reduce motion', sBig:'Large text', sCb:'Colour-blind friendly colours',
+  vMus:'Music', vSfx:'Effects', slotN:'Slot {n}', slotEmpty:'empty', slotNote:'Switching slots reopens the game with the save in that slot.',
+  errCopy:'Copy the error log ({n})', errNone:'No errors recorded.', errDone:'Copied. Paste it when you report a bug.'});
+const colWeak = () => PREF.cb ? '#5fb4ff' : '#7ee0a0', colStrong = () => PREF.cb ? '#ffb000' : '#ff5b6e';
+function slotInfo(n) {
+  try {
+    const d = JSON.parse(localStorage.getItem(slotKey(n)) || 'null'); if (!d || !d.S) return t('slotEmpty');
+    const s = d.S, st = s.stage === 4 ? t(s.path === 'plant' ? 'stage4p' : 'stage4a') : t('stage' + (s.stage || 1));
+    return `${st} · ${fmt(Math.round(s.atp || 0))} ATP`;
+  } catch (e) { return '?'; }
+}
+function setUI() {
+  const onoff = v => v ? t('on') : t('off');
+  $('#sTapGo').textContent = `${t('sTapGo')}: ${onoff(PREF.tapGo)}`; $('#sTapGo').classList.toggle('on-b', !!PREF.tapGo);
+  $('#sQual').textContent = `${t('sQual')}: ${PREF.quality === 'low' ? t('sQlow') : t('sQhigh')}`;
+  $('#sFps').textContent = `${t('sFps')}: ${PREF.fps}`;
+  $('#sCalm').textContent = `${t('sCalm')}: ${onoff(PREF.calm)}`; $('#sCalm').classList.toggle('on-b', !!PREF.calm);
+  $('#sBig').textContent = `${t('sBig')}: ${onoff(PREF.bigText)}`; $('#sBig').classList.toggle('on-b', !!PREF.bigText);
+  $('#sCb').textContent = `${t('sCb')}: ${onoff(PREF.cb)}`; $('#sCb').classList.toggle('on-b', !!PREF.cb);
+  $('#vMus').value = Math.round(PREF.musV * 100); $('#vSfx').value = Math.round(PREF.sfxV * 100);
+  $('#slotRow').innerHTML = [1, 2, 3].map(n => `<button data-slot="${n}" class="${PREF.slot === n ? 'on-b' : ''}"><b>${fillT('slotN', {n})}</b><small>${slotInfo(n)}</small></button>`).join('');
+  $('#bErr').textContent = fillT('errCopy', {n: ERRS.length}); $('#bErr').disabled = !ERRS.length;
+  document.body.classList.toggle('bigtxt', !!PREF.bigText); document.body.classList.toggle('calm', !!PREF.calm);
+}
+const flip = k => { PREF[k] = PREF[k] ? 0 : 1; savePrefs(); setUI(); };
+$('#sTapGo').onclick = () => flip('tapGo');
+$('#sQual').onclick = () => { PREF.quality = PREF.quality === 'low' ? 'high' : 'low'; savePrefs(); setUI(); };
+$('#sFps').onclick = () => { PREF.fps = PREF.fps === 30 ? 60 : 30; savePrefs(); setUI(); };
+$('#sCalm').onclick = () => flip('calm');
+$('#sBig').onclick = () => flip('bigText');
+$('#sCb').onclick = () => flip('cb');
+$('#vMus').oninput = e => { PREF.musV = e.target.value / 100; setMix(); savePrefs(); };
+$('#vSfx').oninput = e => { PREF.sfxV = e.target.value / 100; setMix(); savePrefs(); };
+$('#vSfx').onchange = () => sfx('buy');
+$('#slotRow').onclick = e => { const b = e.target.closest('[data-slot]'); if (!b) return; const n = +b.dataset.slot; if (n === PREF.slot) return; save(); PREF.slot = n; savePrefs(); location.reload(); };
+$('#bErr').onclick = async () => { const txt = ERRS.join('\n'); try { await navigator.clipboard.writeText(txt); $('#errMsg').textContent = t('errDone'); } catch (e) { $('#saveCode').value = txt; $('#errMsg').textContent = t('saveShown'); } };
+/* ================= v1.5: short how-to-play cards (5 s into a new game, game paused) ================= */
+Object.assign(T.tr, {
+  tutNext:'İleri', tutStep:'{i} / 3',
+  tut1T:'Hareket', tut1M:'Bilgisayarda hücren fare imlecini takip eder: imleci nereye götürürsen hücren oraya yüzer.',
+  tut1P:'Parmağını ekranın alt yarısında herhangi bir yere koy: orada bir joystick belirir. Sürükleyerek yön ver; ne kadar uzağa çekersen o kadar hızlı gidersin.', tut1Tap:' Ekranın üst yarısına dokunursan hücren oraya gider.',
+  tut2T:'Besin ve ATP', tut2P:'Etraftaki küçük parçacıklar besin: üzerlerinden geçince yersin ve ATP kazanırsın. ATP oyunun parasıdır, sol üstte görünür. Üstünde sayı olan canlılarla savaşabilirsin: yeşil sayı senden zayıf, kırmızı güçlü demek. Kırmızılardan kaç.',
+  tut3T:'Market ve bölünme', tut3P:'ATP ile Market\'ten organel al; her organelin ayrı bir görevi var. Alttaki "Sıradaki" yazısı bir sonraki adımını söyler. Tüm koşulları tamamlayınca "Bölün" düğmesiyle bölünür ve koloni aşamasına geçersin.', tut3K:' Kısayollar: M market, B bölün.'});
+Object.assign(T.en, {
+  tutNext:'Next', tutStep:'{i} / 3',
+  tut1T:'Moving', tut1M:'On a computer your cell follows the mouse: wherever you point, your cell swims there.',
+  tut1P:'Put your finger anywhere on the bottom half of the screen: a joystick appears there. Drag to steer; the further you pull, the faster you go.', tut1Tap:' Tap the top half of the screen and your cell goes there.',
+  tut2T:'Food and ATP', tut2P:'The small particles around you are food: swim over them to eat and earn ATP. ATP is the game\'s money, shown at the top left. Creatures with a number on them can be fought: a green number means weaker than you, red means stronger. Run from the red ones.',
+  tut3T:'Market and dividing', tut3P:'Spend ATP on organelles in the Market; each one has its own job. The "Next" line at the bottom tells you your next step. When every requirement is met, press "Divide" to split and move on to the colony stage.', tut3K:' Shortcuts: M market, B divide.'});
+const TUT_ICON = [
+  '<svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="17" fill="#ff9e7a" stroke="#ffd2bf" stroke-width="3"/><circle cx="55" cy="36" r="6" fill="#8a3d5c"/><path d="M84 40h22m-7-7 7 7-7 7M36 40H14m7-7-7 7 7 7M60 16V4m-6 6 6-6 6 6M60 64v12m-6-6 6 6 6-6" stroke="#ffd54a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 120 80"><circle cx="34" cy="44" r="15" fill="#ff9e7a" stroke="#ffd2bf" stroke-width="3"/><circle cx="64" cy="40" r="5" fill="#7ee0a0"/><circle cx="78" cy="52" r="4" fill="#ffd54a"/><circle cx="74" cy="28" r="4" fill="#5fd3f3"/><circle cx="100" cy="30" r="13" fill="#5b3a4a" stroke="#ff5b6e" stroke-width="3"/><text x="100" y="12" text-anchor="middle" font-size="12" font-weight="800" fill="#ff5b6e">48</text><text x="34" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#ffd54a">+ATP</text></svg>',
+  '<svg viewBox="0 0 120 80"><rect x="10" y="22" width="44" height="36" rx="8" fill="#ffd54a"/><text x="32" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#3a2a00">Market</text><path d="M62 40h10m-4-4 4 4-4 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="88" cy="40" r="11" fill="#ff9e7a" stroke="#ffd2bf" stroke-width="2.5"/><circle cx="106" cy="40" r="11" fill="#ff9e7a" stroke="#ffd2bf" stroke-width="2.5"/></svg>'];
+let tutI = 0;
+if (S.time > 5 || S.stage > 1) S.tut = true; /* existing saves don't get the cards */
+function tutShow() {
+  const touch = matchMedia('(pointer:coarse)').matches || document.body.classList.contains('mob');
+  const p = [touch ? t('tut1P') + (PREF.tapGo ? t('tut1Tap') : '') : t('tut1M'), t('tut2P'), t('tut3P') + (touch ? '' : t('tut3K'))][tutI];
+  $('#tutIc').innerHTML = TUT_ICON[tutI]; $('#tutT').textContent = t('tut' + (tutI + 1) + 'T'); $('#tutP').textContent = p;
+  $('#tutN').textContent = t('tutNext'); $('#tutS').textContent = fillT('tutStep', {i: tutI + 1});
+  $$('#tutDots i').forEach((d, k) => d.classList.toggle('on', k === tutI));
+  const pn = $('#tut .panel'); pn.classList.remove('tin'); void pn.offsetWidth; pn.classList.add('tin');
+}
+HOOK.tick.push(() => {
+  if (S.tut || S.stage !== 1 || S.time < 5 || divAnim >= 0) return;
+  S.tut = true; save(); tutI = 0; $('#banner').classList.remove('go'); tutShow(); openOv('#tut'); sfx('buy');
+});
+$('#tutN').onclick = () => {
+  sfx('buy');
+  if (tutI < 2) { tutI++; tutShow(); return; }
+  openOv(null); if (queue.length && cardTime <= 0) showCard();
+};
+/* ================= v1.5: deeper stages ================= */
+Object.assign(T.tr, {
+  needEndo:'Önce endosimbiyoz', g_endo:'Mor bakteriyi yakala: ilk mitokondrin olur', endoK:'Endosimbiyoz', endoT:'Bakteri artık mitokondrin', endoS:'İlk mitokondrin bedava; artık marketten de alabilirsin',
+  i_endo:['Mor bakteri','Yakınlarda parlayan mor bir bakteri var. Onu yakalayıp yutarsan içinde yaşamaya başlar ve ilk mitokondrin olur. Gerçek ökaryotlarda da mitokondri böyle ortaya çıktı (endosimbiyoz).'],
+  form:'Diziliş', f_cluster:'Küme', f_ring:'Halka', f_chain:'Zincir', fe_cluster:'hasar −%20', fe_ring:'besin ATP +%15', fe_chain:'hız +%15',
+  i_form:['Diziliş','Koloninin şeklini değiştirebilirsin: Küme hasarı azaltır, Halka besinden daha çok ATP alır, Zincir daha hızlıdır.'],
+  rogue:'Kural dışı hücre', rogueBtn:'Ayıkla · {n} ATP', rogueS:'ATP\'ni çalıyor: ayıklamazsan koloniye zarar verir',
+  i_rogue:['Kural dışı hücre','Bir hücren kurallara uymadan çoğalmaya başladı (kanser benzeri). ATP\'ni çalıyor ve zamanla koloniye zarar veriyor. Alttaki "Ayıkla" düğmesiyle onu çıkar; bir hücre kaybedersin ama koloni kurtulur.'],
+  organ:'Organ', orgT:'Organ kur', orgP:'Seçtiğin her doku sana 2 parça verir. Parçaları ızgaraya yerleştir: yan yana gelen farklı dokular +%4, aynı dokular +%2 güç ve ATP bonusu verir (en fazla %40). Bonus organizma aşamasında da sürer.', orgB:'Organ bonusu: +%{n}', orgLeft:'kalan {n}',
+  i_organ:['Organ kur','Doku seçtikçe organ parçaları kazanıyorsun. Alttaki "Organ" düğmesiyle parçaları ızgaraya yerleştir; komşu parçalar güç ve ATP bonusu verir.'],
+  dash:'Atıl', ink:'Mürekkep', bite:'Isır', i_dash:['Atılma','Hareket dokun sayesinde kısa bir atılma yapabilirsin: "Atıl" düğmesi ya da Boşluk tuşu.'],
+  i_ink:['Mürekkep','Yeni yetenek: "Mürekkep" (Q). Bir bulut bırakır, yakındaki avcılar 3 saniye senden uzaklaşır.'], i_bite:['Isırma','Yeni yetenek: "Isır" (R). 6 saniye boyunca savaş gücün %40 artar.'],
+  i_radar:['Algı','Duyu dokun sayesinde ekranın dışındaki en yakın besinleri kenardaki yeşil oklarla görürsün.'],
+  bossK:'Dev avcı', bossT:'Habitatının en büyük avcısı geldi', bossS:'Onu yen ya da 60 saniye bayılmadan dayan', bossWin:'Dev avcıyı yendin!', bossRun:'Dayandın: dev avcı pes edip kaçtı', i_boss:['Dev avcı','Habitatının en büyük avcısı sana saldırıyor. Ondan güçlüsün gibi görünmüyor: "Isır" yeteneğini kullanıp savaşırsan yenebilirsin. Ya da 60 saniye bayılmadan kaç; atılma ve mürekkep işine yarar. Bayılırsan süre sıfırlanır.'], tk_boss:'Dev avcıyı yen ya da {n} sn bayılmadan dayan',
+  i_hab_su:['Su','Suda besin biraz daha bol: besinlerden %5 fazla ATP alırsın.'], i_hab_kara:['Kara','Karada daha yavaşsın (−%10) ama daha güçlüsün (+%10 güç).'], i_hab_hava:['Hava','Havada daha hızlısın (+%15) ama rüzgâr seni sürükler.'],
+  seasonK:'Mevsim', sea0:'İlkbahar', sea1:'Yaz', sea2:'Sonbahar', sea3:'Kış', seaE0:'Arılar geldi: onlara dokun', seaE1:'Güçlü güneş: üretim +%25 · arılar hâlâ geliyor', seaE2:'Tohumlar olgunlaştı: kozaya dokun', seaE3:'Soğuk: üretim −%40 · böcekler azaldı',
+  tk_bee:'{n} arıya dokunarak tozlaş', tk_seed:'{n} tohum kozasını patlat', pollen:'Tozlaşma',
+  evK:'Olay', ev_current:'Akıntı', ev_currentS:'Su seni ve her şeyi sürüklüyor', ev_swarm:'Avcı sürüsü', ev_swarmS:'20 saniye boyunca dikkat et', ev_bloom:'Besin bolluğu', ev_bloomS:'Etrafında bol besin belirdi'});
+Object.assign(T.en, {
+  needEndo:'Endosymbiosis first', g_endo:'Catch the purple bacterium: it becomes a mitochondrion', endoK:'Endosymbiosis', endoT:'The bacterium is now your mitochondrion', endoS:'Your first mitochondrion is free; you can buy more now',
+  i_endo:['Purple bacterium','A glowing purple bacterium is nearby. Catch and swallow it: it starts living inside you and becomes your first mitochondrion. This is how mitochondria arose in real eukaryotes (endosymbiosis).'],
+  form:'Formation', f_cluster:'Cluster', f_ring:'Ring', f_chain:'Chain', fe_cluster:'damage −20%', fe_ring:'food ATP +15%', fe_chain:'speed +15%',
+  i_form:['Formation','You can change the colony\'s shape: Cluster takes less damage, Ring gets more ATP from food, Chain is faster.'],
+  rogue:'Rogue cell', rogueBtn:'Remove · {n} ATP', rogueS:'It steals ATP and harms the colony if left alone',
+  i_rogue:['Rogue cell','One of your cells started dividing out of control (like cancer). It steals ATP and damages the colony over time. Use the "Remove" button: you lose a cell but save the colony.'],
+  organ:'Organ', orgT:'Build an organ', orgP:'Each tissue you choose gives you 2 pieces. Place them on the grid: neighbouring different tissues give +4%, identical ones +2% power and ATP (up to 40%). The bonus lasts into the organism stage.', orgB:'Organ bonus: +{n}%', orgLeft:'{n} left',
+  i_organ:['Build an organ','Choosing tissues gives you organ pieces. Use the "Organ" button to place them on a grid; neighbouring pieces give a power and ATP bonus.'],
+  dash:'Dash', ink:'Ink', bite:'Bite', i_dash:['Dash','Your movement tissue lets you dash: the "Dash" button or the Space key.'],
+  i_ink:['Ink','New ability: "Ink" (Q). Leaves a cloud; nearby predators move away from you for 3 seconds.'], i_bite:['Bite','New ability: "Bite" (R). Your battle power rises by 40% for 6 seconds.'],
+  i_radar:['Senses','Your sense tissue shows the nearest food outside the screen with green arrows at the edge.'],
+  bossK:'Giant predator', bossT:'The biggest predator of your habitat is here', bossS:'Beat it or survive 60 seconds without fainting', bossWin:'You beat the giant predator!', bossRun:'You held out: the giant predator gave up and fled', i_boss:['Giant predator','The biggest predator of your habitat is attacking. It is stronger than you, but with your "Bite" ability you can win the fight. Or flee for 60 seconds without fainting; dash and ink help. Fainting resets the timer.'], tk_boss:'Beat the giant predator or survive {n} s without fainting',
+  i_hab_su:['Water','Food is a little richer in water: you get 5% more ATP from it.'], i_hab_kara:['Land','On land you are slower (−10%) but stronger (+10% power).'], i_hab_hava:['Air','In the air you are faster (+15%), but the wind pushes you.'],
+  seasonK:'Season', sea0:'Spring', sea1:'Summer', sea2:'Autumn', sea3:'Winter', seaE0:'Bees are here: tap them', seaE1:'Strong sun: production +25% · bees still come', seaE2:'Seeds are ripe: tap the pod', seaE3:'Cold: production −40% · fewer pests',
+  tk_bee:'Pollinate by tapping {n} bees', tk_seed:'Burst {n} seed pod', pollen:'Pollination',
+  evK:'Event', ev_current:'Current', ev_currentS:'The water drags you and everything else', ev_swarm:'Predator swarm', ev_swarmS:'Watch out for 20 seconds', ev_bloom:'Food bloom', ev_bloomS:'Plenty of food appeared around you'});
+const clampW = (v, m) => Math.max(m, Math.min(WW() - m, v));
+function edgeArrow(x, y, col, label) {
+  const z = Z(), dx = (x - S.x) * z, dy = (y - S.y) * z, hw = VW / 2 - 30, hh = VH / 2 - 30;
+  if (Math.abs(dx) < hw && Math.abs(dy) < hh) return;
+  const s = Math.min(hw / Math.max(1e-6, Math.abs(dx)), hh / Math.max(1e-6, Math.abs(dy))), px = VW / 2 + dx * s, py = VH / 2 + dy * s;
+  ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(dy, dx)); ctx.fillStyle = col; ctx.globalAlpha = .9;
+  ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-6, -9); ctx.lineTo(-2, 0); ctx.lineTo(-6, 9); ctx.fill(); ctx.restore();
+  if (label) { ctx.fillStyle = col; ctx.font = '700 12px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(label, px - Math.cos(Math.atan2(dy, dx)) * 26, py - Math.sin(Math.atan2(dy, dx)) * 26 + 4); }
+}
+
+/* --- 1. Endosymbiosis: the first mitochondrion is a swallowed bacterium --- */
+let endoB = null;
+if (n('mito') > 0 || S.stage > 1) S.endo = true;
+HOOK.lock.push(o => S.stage === 1 && o.id === 'mito' && !S.endo && !n('mito') ? t('needEndo') : '');
+HOOK.tick.push(dt => {
+  if (S.stage !== 1 || S.endo || divAnim >= 0) { endoB = null; return; }
+  if (!endoB) {
+    if (S.time > 20) { const a = R(0, 6.28), d = R(380, 620); endoB = {x: clampW(S.x + Math.cos(a) * d, 120), y: Math.max(120, Math.min(WH() - 120, S.y + Math.sin(a) * d)), vx: 0, vy: 0, a: R(0, 6)}; infoT('i_endo'); }
+    return;
+  }
+  const dx = endoB.x - S.x, dy = endoB.y - S.y, d = Math.hypot(dx, dy) || 1;
+  if (d < 230) { endoB.vx += dx / d * 90 * dt; endoB.vy += dy / d * 90 * dt; }
+  endoB.vx = (endoB.vx + R(-30, 30) * dt) * .985; endoB.vy = (endoB.vy + R(-30, 30) * dt) * .985;
+  const sp = Math.hypot(endoB.vx, endoB.vy); if (sp > 80) { endoB.vx *= 80 / sp; endoB.vy *= 80 / sp; }
+  endoB.x = clampW(endoB.x + endoB.vx * dt, 60); endoB.y = Math.max(60, Math.min(WH() - 60, endoB.y + endoB.vy * dt)); endoB.a += dt;
+  if (endoB.x <= 60 || endoB.x >= WW() - 60) endoB.vx = -endoB.vx; if (endoB.y <= 60 || endoB.y >= WH() - 60) endoB.vy = -endoB.vy;
+  if (touches(endoB, 16)) {
+    const p = {x: endoB.x, y: endoB.y}; endoB = null; S.endo = true; S.org.mito = Math.max(1, n('mito'));
+    sfx('power'); helix(['#c06bff', '#ff9a3c'], 1.8); ring(p.x, p.y, '#c06bff', 220, 1, 6); burst(p.x, p.y, ['#c06bff', '#ff9a3c', '#ffffff'], 24, 260, 1.2, 6, 'star');
+    showBanner(t('endoK'), t('endoT'), t('endoS'), true); dmgPanel(); hud(); save();
+  }
+});
+HOOK.world.push(() => {
+  if (!endoB || isPlant()) return;
+  const {x, y, a} = endoB, pl = .5 + .5 * Math.sin(S.time * 5);
+  ctx.globalAlpha = .35 + .25 * pl; ctx.drawImage(glowSpr([192, 107, 255]), x - 46, y - 46, 92, 92); ctx.globalAlpha = 1;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(endoB.vy, endoB.vx) || a);
+  ctx.strokeStyle = '#d9b8ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-14, 0); for (let k = 1; k <= 6; k++) ctx.lineTo(-14 - k * 4, Math.sin(S.time * 14 + k) * 3); ctx.stroke();
+  const g = ctx.createLinearGradient(0, -7, 0, 7); g.addColorStop(0, '#e6d2ff'); g.addColorStop(1, '#8a4fd6');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, 15, 7, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#5b2aa0'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(-8, -2); ctx.quadraticCurveTo(0, 3, 8, -2); ctx.stroke();
+  ctx.restore();
+});
+HOOK.screen.push(() => { if (endoB && playing && !isPlant()) edgeArrow(endoB.x, endoB.y, '#c06bff', ''); });
+
+/* --- 2. Colony formation --- */
+const FORMS = ['cluster', 'ring', 'chain'];
+function formPts(N) {
+  const f = S.stage === 2 ? S.form || 'cluster' : 'cluster';
+  if (f === 'ring' && N > 3) { const R0 = Math.max(RC * 1.3, N * RC * 1.9 / (2 * Math.PI)); return Array.from({length: N}, (_, i) => ({x: Math.cos(i / N * 6.2832) * R0, y: Math.sin(i / N * 6.2832) * R0})); }
+  if (f === 'chain') { const cols = Math.ceil(N / 2); return Array.from({length: N}, (_, i) => ({x: (Math.floor(i / 2) - (cols - 1) / 2) * RC * 1.85 + (i % 2) * RC * .9, y: (i % 2 ? 1 : -1) * RC * .82})); }
+  return HEX.slice(0, N);
+}
+HOOK.hurt.push(() => S.stage === 2 ? {cluster: .8, ring: 1, chain: 1.1}[S.form || 'cluster'] : 1);
+HOOK.speed.push(() => S.stage === 2 && S.form === 'chain' ? 1.15 : 1);
+HOOK.gain.push(() => S.stage === 2 && S.form === 'ring' ? 1.15 : 1);
+
+/* --- 3. Rogue (cancer-like) cell in the colony --- */
+let rogueT = R(100, 160);
+const rogueCost = () => 40 + 6 * S.cells;
+HOOK.tick.push(dt => {
+  if (S.stage !== 2 || divAnim >= 0 || endT >= 0) return;
+  if (!S.rogue) {
+    if (S.cells >= 6 && !inf) { rogueT -= dt; if (rogueT <= 0) { S.rogue = {t: 0}; rogueT = R(140, 220); showBanner(t('rogue'), t('rogue'), t('rogueS'), 'red'); infoT('i_rogue'); sfx('hurt'); } }
+    return;
+  }
+  S.rogue.t += dt; S.atp = Math.max(0, S.atp - 2 * dt);
+  if (S.rogue.t > 40) { S.rogue.t = 0; S.cdmg = Math.min(100, S.cdmg + 12); pop(S.x, S.y - colR - 20, t('rogue'), '#c06bff'); }
+});
+function rogueRemove() {
+  if (!S.rogue || S.atp < rogueCost()) { sfx('no'); return; }
+  const p = colCells[colCells.length - 1] || S; S.atp -= rogueCost(); S.rogue = null; S.cells = Math.max(2, S.cells - 1); layout();
+  burst(p.x, p.y, ['#c06bff', '#5b2aa0', '#ffffff'], 18, 240, 1, 6); ring(p.x, p.y, '#c06bff', 120, .6, 4); sfx('repair'); taskEv('fix'); save(); hud();
+}
+HOOK.world.push(() => {
+  if (S.stage !== 2 || !S.rogue || !colCells.length) return;
+  const p = colCells[colCells.length - 1], pl = .5 + .5 * Math.sin(S.time * 7), r = RC * (1.02 + .05 * pl);
+  ctx.fillStyle = `rgba(70,20,110,${.55 + .2 * pl})`; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#c06bff'; ctx.lineWidth = 3; ctx.beginPath();
+  for (let k = 0; k <= 16; k++) { const a = k / 16 * 6.2832, rr = r * (k % 2 ? 1 : 1.22); k ? ctx.lineTo(p.x + Math.cos(a + S.time) * rr, p.y + Math.sin(a + S.time) * rr) : ctx.moveTo(p.x + rr, p.y); }
+  ctx.closePath(); ctx.stroke();
+});
+
+/* --- 4. Organ puzzle (tissue stage; the bonus carries into the organism) --- */
+let orgSel = null;
+const orgTiles = () => { const out = {}; for (const o of TIS) out[o.k] = 2 * (S.tis[o.k] || 0); return out; };
+function orgBonus() {
+  const g = S.organ || []; let b = 0;
+  for (let i = 0; i < 9; i++) { if (!g[i]) continue; const r = Math.floor(i / 3), c2 = i % 3;
+    for (const j of [c2 < 2 ? i + 1 : -1, r < 2 ? i + 3 : -1]) if (j >= 0 && g[j]) b += g[j] === g[i] ? .02 : .04; }
+  return Math.min(.4, b);
+}
+HOOK.power.push(() => S.stage >= 3 && !isPlant() ? 1 + orgBonus() : 1);
+HOOK.gain.push(() => S.stage >= 3 && !isPlant() ? 1 + orgBonus() : 1);
+HOOK.plant.push(() => 1 + orgBonus());
+function organUI() {
+  if (!S.organ) S.organ = Array(9).fill(null);
+  const tiles = orgTiles(), used = {}; for (const k of S.organ) if (k) used[k] = (used[k] || 0) + 1;
+  const col = k => (TIS.find(o => o.k === k) || {}).c || '#888', nm = k => (TIS.find(o => o.k === k) || {n: ['', '']}).n[LI()];
+  $('#orgGrid').innerHTML = S.organ.map((k, i) => `<button data-cell="${i}" style="${k ? `background:${col(k)}55;border-color:${col(k)}` : ''}">${k ? nm(k) : '+'}</button>`).join('');
+  $('#orgPal').innerHTML = TIS.filter(o => tiles[o.k]).map(o => `<button data-tile="${o.k}" class="${orgSel === o.k ? 'on-b' : ''}" style="border-color:${o.c}"><b style="color:${o.c}">${o.n[LI()]}</b><small>${fillT('orgLeft', {n: tiles[o.k] - (used[o.k] || 0)})}</small></button>`).join('');
+  $('#orgBonus').textContent = fillT('orgB', {n: Math.round(orgBonus() * 100)});
+}
+function organOpen() { if (S.stage !== 3) return; orgSel = null; organUI(); openOv('#organ'); }
+$('#organ').addEventListener('click', e => {
+  const tl = e.target.closest('[data-tile]'), cl = e.target.closest('[data-cell]');
+  if (tl) { orgSel = tl.dataset.tile; organUI(); return; }
+  if (cl) {
+    const i = +cl.dataset.cell;
+    if (S.organ[i]) S.organ[i] = null;
+    else if (orgSel) { const used = S.organ.filter(k => k === orgSel).length; if (used < orgTiles()[orgSel]) { S.organ[i] = orgSel; sfx('buy'); } else sfx('no'); }
+    organUI(); save();
+  }
+  if (e.target.id === 'orgClose') { openOv(null); hud(); }
+});
+
+/* --- 5. Abilities: dash (move tissue), ink and bite (animal), senses radar (sense tissue) --- */
+const AB = {dash: {cd: 5, key: ' '}, ink: {cd: 12, key: 'q'}, bite: {cd: 15, key: 'r'}};
+const abCd = {dash: 0, ink: 0, bite: 0}, abOn = {dash: 0, ink: 0, bite: 0};
+const abHas = k => k === 'dash' ? (S.stage === 3 && S.tis.move >= 1) || (isAnimal() && S.lvl >= 1) : k === 'ink' ? isAnimal() && S.lvl >= 4 : k === 'bite' ? isAnimal() && S.lvl >= 7 : false;
+function abUse(k) {
+  if (!playing || paused || !abHas(k) || abCd[k] > 0) return;
+  abCd[k] = AB[k].cd; abOn[k] = {dash: .35, ink: 3, bite: 6}[k];
+  const p = myPos();
+  if (k === 'dash') { sfx('power'); burst(p.x, p.y, ['#ffffff', '#5fd3f3'], 10, 160, .5, 4); }
+  if (k === 'ink') { sfx('hurt'); burst(p.x, p.y, ['#1c1530', '#2e2450', '#433a66'], 36, 260, 2.2, 22); }
+  if (k === 'bite') { sfx('hit'); ring(p.x, p.y, '#ff7a59', 180, .6, 6); }
+}
+HOOK.speed.push(() => abOn.dash > 0 ? 2.8 : 1);
+HOOK.power.push(() => abOn.bite > 0 ? 1.4 : 1);
+HOOK.tick.push(dt => {
+  for (const k in abCd) { abCd[k] = Math.max(0, abCd[k] - dt); abOn[k] = Math.max(0, abOn[k] - dt); }
+  if (abHas('dash')) infoT('i_dash'); if (abHas('ink')) infoT('i_ink'); if (abHas('bite')) infoT('i_bite');
+  if (S.stage >= 3 && !isPlant() && S.tis.sense >= 1) infoT('i_radar');
+});
+HOOK.after.push(dt => {
+  if (abOn.ink <= 0) return; const P = power();
+  for (const f of foes) { const d = Math.max(1, dist(f, S)); if (d < 520 && (!f.E || f.E > P * .9)) { f.x += (f.x - S.x) / d * 200 * dt; f.y += (f.y - S.y) / d * 200 * dt; if (fight && fight.f === f) fight = null; } }
+});
+addEventListener('keydown', e => {
+  if (!playing || paused || e.repeat) return;
+  const k = e.key === ' ' ? 'dash' : e.key.toLowerCase() === 'q' ? 'ink' : e.key.toLowerCase() === 'r' ? 'bite' : null;
+  if (k) { e.preventDefault(); abUse(k); }
+});
+HOOK.screen.push(() => {
+  if (!playing || isPlant() || S.stage < 3 || !(S.tis.sense >= 1)) return;
+  const near = foods.map(q => ({q, d: dist(q, S)})).filter(o => o.d > Math.min(VW, VH) / Z() * .45 && o.d < 2200).sort((a, b) => a.d - b.d).slice(0, 3);
+  for (const o of near) edgeArrow(o.q.x, o.q.y, 'rgba(126,224,160,.9)', '');
+});
+
+/* --- 6. Boss: the giant predator at animal level 11 --- */
+let bossRef = null, bossWait = 4;
+HOOK.tick.push(dt => {
+  if (!isAnimal() || S.lvl !== 11 || S.bossDone || endT >= 0) { bossRef = null; return; }
+  if (bossRef && !foes.includes(bossRef)) {
+    if (S.wins > bossRef.w0) { bossRef = null; bossEnd(t('bossWin')); return; }
+    bossRef = null; bossWait = 6;
+  }
+  if (!bossRef) {
+    if ((bossWait -= dt) > 0) return;
+    const a = R(0, 6.28);
+    bossRef = {ty: 'boss', x: clampW(S.x + Math.cos(a) * 1000, 150), y: Math.max(150, Math.min(WH() - 150, S.y + Math.sin(a) * 1000)), r: 95, vx: 0, vy: 0, cool: 3, t: 0, a: 0, dash: 0, E: Math.max(3, Math.round(power() * 1.25)), w0: S.wins};
+    foes.push(bossRef); showBanner(t('bossK'), t('bossT'), t('bossS'), 'red'); sfx('hurt'); shake(8);
+  }
+  S.bossT = (S.bossT || 0) + dt;
+  if (S.bossT >= 60) { const b = bossRef; foes.splice(foes.indexOf(b), 1); burst(b.x, b.y, ['#ff5b6e', '#ffffff'], 24, 300, 1.2, 8); bossRef = null; bossEnd(t('bossRun')); }
+});
+function bossEnd(msg) { S.bossDone = true; S.bossT = 60; if (fight && !foes.includes(fight.f)) fight = null; showBanner(t('bossK'), msg, '', true); sfx('fanfare'); helix(['#ffd54a', '#ff5b6e'], 1.6); save(); }
+HOOK.screen.push(() => { const b = foes.find(f => f.ty === 'boss'); if (b && playing) edgeArrow(b.x, b.y, '#ff5b6e', '!'); });
+function drawBoss(f) {
+  const hab = S.q[0] || 'su', col = {su: ['#2b4a6e', '#11233a'], kara: ['#5a4a2a', '#2a200e'], hava: ['#6a3a5a', '#2a1226']}[hab], r = f.r, tm = S.time;
+  const ang = Math.atan2(f.vy, f.vx), jaw = .25 + .2 * Math.sin(tm * 6);
+  ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
+  ctx.globalAlpha = .5; ctx.drawImage(glowSpr([255, 60, 90]), -r * 2, -r * 2, r * 4, r * 4); ctx.globalAlpha = 1;
+  const g = ctx.createLinearGradient(0, -r, 0, r); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]); ctx.fillStyle = g;
+  if (hab === 'hava') { for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-r * .2, 0); ctx.quadraticCurveTo(-r * .1, s * r * (1.6 + .3 * Math.sin(tm * 5)), -r * .9, s * r * 1.5); ctx.lineTo(-r * .5, s * r * .2); ctx.fill(); } }
+  else { ctx.beginPath(); ctx.moveTo(-r * 1.1, 0); ctx.lineTo(-r * 1.6, -r * .5 + Math.sin(tm * 4) * r * .15); ctx.lineTo(-r * 1.6, r * .5 + Math.sin(tm * 4) * r * .15); ctx.fill(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 1.15, r * .6, 0, 0, 7); ctx.fill();
+  if (hab === 'su') { ctx.beginPath(); ctx.moveTo(-r * .1, -r * .55); ctx.lineTo(r * .2, -r * 1.05); ctx.lineTo(r * .4, -r * .5); ctx.fill(); }
+  ctx.fillStyle = '#1a0006'; ctx.beginPath(); ctx.moveTo(r * 1.15, 0); ctx.lineTo(r * .55, -r * jaw); ctx.lineTo(r * .55, r * jaw); ctx.fill();
+  ctx.fillStyle = '#fff'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(r * (.62 + k * .13), -r * jaw * (1 - k * .22)); ctx.lineTo(r * (.68 + k * .13), -r * jaw * (1 - k * .22) + r * .1); ctx.lineTo(r * (.74 + k * .13), -r * jaw * (1 - k * .22)); ctx.fill(); }
+  ctx.fillStyle = '#ff3b4e'; ctx.beginPath(); ctx.arc(r * .55, -r * .22, r * .09, 0, 7); ctx.fill();
+  ctx.restore();
+  badge(f);
+}
+
+/* --- 7. Habitat physics --- */
+HOOK.speed.push(() => !isAnimal() ? 1 : S.q[0] === 'kara' ? .9 : S.q[0] === 'hava' ? 1.15 : 1);
+HOOK.power.push(() => isAnimal() && S.q[0] === 'kara' ? 1.1 : 1);
+HOOK.gain.push(() => isAnimal() && S.q[0] === 'su' ? 1.05 : 1);
+HOOK.after.push(dt => {
+  if (!isAnimal() || !S.q[0]) return;
+  infoT('i_hab_' + S.q[0]);
+  if (S.q[0] === 'hava') { const a = S.time * .05; S.x = clampW(S.x + Math.cos(a) * 28 * dt, 60); S.y = Math.max(60, Math.min(WH() - 60, S.y + Math.sin(a * 1.3) * 18 * dt)); }
+});
+
+/* --- 8. Plant: seasons, bees, seed pods --- */
+const season = () => Math.floor(S.time / 90) % 4;
+let seaLast = -1, bees = [], pod = null;
+HOOK.plant.push(() => [1, 1.25, .85, .6][season()]);
+HOOK.tick.push(dt => {
+  if (!isPlant()) { bees = []; pod = null; seaLast = -1; return; }
+  const s = season();
+  S.seaM = (S.seaM || 0) | (1 << s);
+  if (s !== seaLast) { if (seaLast >= 0 || S.time > 5) showBanner(t('seasonK'), t('sea' + s), t('seaE' + s), s === 3 ? 'red' : true); seaLast = s; }
+  if (s === 3) pestT += dt * .5; /* winter: pests come half as often */
+  if (s <= 1 && bees.length < (s ? 2 : 3) && Math.random() < dt * (s ? .15 : .4)) bees.push({x: Math.random() < .5 ? 60 : PW - 60, y: R(200, GY - 260), vx: 0, vy: 0, t: 0});
+  if (s > 1) bees = bees.filter(b => (b.t += dt) < 6);
+  for (const b of bees) { b.t += dt; b.vx += R(-120, 120) * dt + (700 - b.x) * .15 * dt; b.vy += R(-120, 120) * dt + (GY - 380 - b.y) * .15 * dt; b.vx *= .97; b.vy *= .97; b.x += b.vx * dt; b.y += b.vy * dt; }
+  if (s >= 2 && !pod && S.lvl >= 2) pod = {x: 700 + R(-60, 60), y: GY - 260 - R(0, 60), t: 0};
+  if (s < 2) pod = null; else if (pod) pod.t += dt;
+});
+cv.addEventListener('pointerdown', e => {
+  if (!isPlant() || !playing || paused) return;
+  const x = (e.clientX - POX) / PZ, y = (e.clientY - POY) / PZ;
+  const b = bees.find(q => Math.hypot(q.x - x, q.y - y) < 46);
+  if (b) {
+    e.stopImmediatePropagation(); bees.splice(bees.indexOf(b), 1);
+    const v = 40 + 15 * (S.lvl || 0); S.atp += v; S.total += v; taskEv('bee'); sfx('eat');
+    pop(b.x, b.y - 20, `${t('pollen')} +${v}`, '#ffd54a'); burst(b.x, b.y, ['#ffd54a', '#fff3b0'], 12, 160, .8, 4); return;
+  }
+  if (pod && Math.hypot(pod.x - x, pod.y - y) < 50) {
+    e.stopImmediatePropagation(); const v = 120 + 30 * (S.lvl || 0); S.atp += v; S.total += v; taskEv('seed'); sfx('power');
+    for (let k = 0; k < 10; k++) fx.push({k: 'p', x: pod.x, y: pod.y, vx: R(-260, 260), vy: R(-300, -80), life: 1.6, max: 1.6, c: '#c8a060', s: 5, sh: 'shard', rot: R(0, 6), vr: R(-8, 8)});
+    pop(pod.x, pod.y - 30, `+${v}`, '#ffd54a', 1); pod = null;
+  }
+}, {capture: true});
+HOOK.world.push(() => {
+  if (!isPlant()) return;
+  for (const b of bees) {
+    ctx.save(); ctx.translate(b.x, b.y);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; const w = Math.sin(S.time * 40) * 6; ctx.beginPath(); ctx.ellipse(-4, -10 - w * .3, 9, 5 + w * .3, -.4, 0, 7); ctx.ellipse(6, -10 - w * .3, 9, 5 + w * .3, .4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffcc33'; ctx.beginPath(); ctx.ellipse(0, 0, 15, 10, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2a1a00'; ctx.fillRect(-5, -9, 4, 18); ctx.fillRect(4, -8, 4, 16); ctx.beginPath(); ctx.arc(15, 0, 6, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  if (pod) {
+    const sw = Math.sin(S.time * 3) * .15, pl = .5 + .5 * Math.sin(S.time * 4);
+    ctx.globalAlpha = .4 + .3 * pl; ctx.drawImage(glowSpr([255, 213, 74]), pod.x - 50, pod.y - 50, 100, 100); ctx.globalAlpha = 1;
+    ctx.save(); ctx.translate(pod.x, pod.y); ctx.rotate(sw); ctx.fillStyle = '#b58a4a'; ctx.beginPath(); ctx.ellipse(0, 0, 14, 24, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#7a5a2a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, 22); ctx.stroke(); ctx.restore();
+  }
+});
+HOOK.screen.push(() => {
+  if (!isPlant() || !playing) return;
+  const s = season(), tint = [null, 'rgba(255,200,90,.06)', 'rgba(230,120,40,.09)', 'rgba(200,225,255,.16)'][s];
+  if (tint) { ctx.fillStyle = tint; ctx.fillRect(0, 0, VW, VH); }
+  if (s === 3) { ctx.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 70; i++) { const x = (hsh(i + 300) * VW + Math.sin(S.time * .7 + i) * 20) % VW, y = (hsh(i + 301) * VH + S.time * (30 + hsh(i) * 30)) % VH; ctx.beginPath(); ctx.arc(x, y, 1.5 + hsh(i + 302) * 2, 0, 7); ctx.fill(); } }
+});
+
+/* --- 9. Random events (all moving stages) --- */
+let evT = R(110, 170), ev = null;
+HOOK.tick.push(dt => {
+  if (isPlant() || divAnim >= 0 || endT >= 0 || S.time < 60) return;
+  if (!ev) { evT -= dt; if (evT <= 0) evStart(['current', 'swarm', 'bloom'][Math.floor(R(0, 3))]); return; }
+  ev.t -= dt;
+  if (ev.t <= 0) { if (ev.k === 'swarm') for (let i = foes.length - 1; i >= 0; i--) if (foes[i].swarm) foes.splice(i, 1); ev = null; evT = R(110, 170); }
+});
+HOOK.after.push(dt => {
+  if (!ev || ev.k !== 'current') return;
+  const vx = Math.cos(ev.a) * 55 * dt, vy = Math.sin(ev.a) * 55 * dt;
+  S.x = clampW(S.x + vx, 40); S.y = Math.max(40, Math.min(WH() - 40, S.y + vy));
+  for (const q of foods) { q.x = Math.max(20, Math.min(WW() - 20, q.x + vx * .8)); q.y = Math.max(20, Math.min(WH() - 20, q.y + vy * .8)); }
+  for (const f of foes) if (!f.home) { f.x = clampW(f.x + vx * .6, f.r); f.y = Math.max(f.r, Math.min(WH() - f.r, f.y + vy * .6)); }
+});
+function evStart(k) {
+  ev = {k, t: k === 'swarm' ? 20 : 18, a: R(0, 6.28)};
+  if (k === 'swarm') { const ty = ['', 'amoeba', 'rotifer', 'copepod', 'anom'][S.stage]; for (let i = 0; i < (S.stage === 4 ? 3 : 2); i++) { spawnFoe(ty); foes[foes.length - 1].swarm = true; } }
+  if (k === 'bloom') for (let i = 0; i < 24; i++) { const a = R(0, 6.28), d = R(150, 700); foods.push({k: pickFood(), x: clampW(S.x + Math.cos(a) * d, 30), y: Math.max(30, Math.min(WH() - 30, S.y + Math.sin(a) * d)), vx: R(-8, 8), vy: R(-8, 8), a: R(0, 6)}); }
+  showBanner(t('evK'), t('ev_' + k), t('ev_' + k + 'S'), k === 'swarm' ? 'red' : k === 'bloom');
+  sfx(k === 'bloom' ? 'power' : 'hurt');
+}
+HOOK.screen.push(() => {
+  if (!ev || ev.k !== 'current' || !playing) return;
+  ctx.strokeStyle = 'rgba(200,240,255,.22)'; ctx.lineWidth = 2; const dx = Math.cos(ev.a), dy = Math.sin(ev.a);
+  for (let i = 0; i < 18; i++) { const L = 60 + hsh(i + 400) * 80, ph = (S.time * .6 + hsh(i + 401)) % 1, x = hsh(i + 402) * VW + dx * ph * 300, y = hsh(i + 403) * VH + dy * ph * 300; ctx.globalAlpha = Math.sin(ph * Math.PI); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx * L, y + dy * L); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+});
+
+/* --- UI row: formation, rogue removal, organ, abilities --- */
+function xrowUpd() {
+  const st2 = S.stage === 2, st3 = S.stage === 3;
+  $('#xForm').hidden = !st2;
+  if (st2) { const f = S.form || 'cluster'; $('#xForm').textContent = `${t('form')}: ${t('f_' + f)} (${t('fe_' + f)})`; if (S.cells >= 4) infoT('i_form'); }
+  $('#xRogue').hidden = !(st2 && S.rogue);
+  if (st2 && S.rogue) { $('#xRogue').textContent = fillT('rogueBtn', {n: rogueCost()}); $('#xRogue').disabled = S.atp < rogueCost(); }
+  $('#xOrgan').hidden = !(st3 && Object.values(orgTiles()).some(v => v > 0));
+  if (!$('#xOrgan').hidden) { $('#xOrgan').textContent = `${t('organ')} · +${Math.round(orgBonus() * 100)}%`; infoT('i_organ'); }
+  for (const k of ['dash', 'ink', 'bite']) {
+    const b = $('#x' + k[0].toUpperCase() + k.slice(1)); b.hidden = !abHas(k);
+    if (!b.hidden) { b.firstChild.textContent = t(k) + (document.body.classList.contains('mob') ? '' : k === 'dash' ? ' ␣' : k === 'ink' ? ' Q' : ' R'); b.lastChild.style.width = (abCd[k] / AB[k].cd * 100) + '%'; b.disabled = abCd[k] > 0; }
+  }
+}
+$('#xForm').onclick = () => { const i = FORMS.indexOf(S.form || 'cluster'); S.form = FORMS[(i + 1) % 3]; layout(); sfx('buy'); xrowUpd(); save(); };
+$('#xRogue').onclick = () => rogueRemove();
+$('#xOrgan').onclick = () => organOpen();
+$('#xDash').onclick = () => abUse('dash'); $('#xInk').onclick = () => abUse('ink'); $('#xBite').onclick = () => abUse('bite');
+/* ================= v1.6: meta progression, achievements, modes, daily, tree, encyclopedia, share card, keyboard/gamepad ================= */
+Object.assign(T.tr, {
+  tProg:'İlerleme', pg_lab:'Evrim laboratuvarı', pg_ach:'Başarımlar', pg_tree:'Evrim ağacı', pg_enc:'Ansiklopedi', pg_board:'Skor tablosu',
+  ep:'Evrim puanı', epN:'{n} EP', epGain:'+{n} evrim puanı', labNote:'Evrim puanını (EP) aşama bitirerek, başarım açarak ve günlük meydan okumayla kazanırsın. Buradaki geliştirmeler yeni başlattığın hikâye, zor ve zamana karşı oyunlarında geçerlidir.',
+  lab_atp:'Zengin başlangıç', labd_atp:'Oyuna +150 ATP ile başla (seviye başına)', lab_ribo:'Hazır ribozom', labd_ribo:'Oyuna 1 fazla ribozomla başla', lab_ko:'Esnek zar', labd_ko:'Bayılınca kaybettiğin ATP %15 azalır (seviye başına)',
+  lab_skin:'Hücre rengi', labd_skin:'Hücrenin rengini değiştir (sadece görünüş)', skin_base:'Klasik', skin_sea:'Okyanus', skin_lava:'Lav', skin_neon:'Neon', skin_frost:'Buz',
+  labBuy:'Al · {n} EP', labMax:'En fazla', labUse:'Kullan', labOn:'Seçili', labLv:'Seviye {a}/{b}',
+  modeT:'Oyun modu seç', modeP:'Yeni bir oyun başlıyor. Mevcut hikâye kaydının yerine geçer.',
+  m_story:'Hikâye', md_story:'Normal oyun. Laboratuvar geliştirmeleri geçerli.', m_sandbox:'Serbest', md_sandbox:'3 kat ATP, bayılınca ATP kaybı yok. Başarım ve EP yok; sadece keşif için.',
+  m_time:'Zamana karşı', md_time:'Ekranda süre sayar. Oyunu ne kadar hızlı bitirdiğin kaydedilir.', m_hard:'Zor', md_hard:'%50 daha fazla hasar, %15 daha az ATP. Kazandığın EP iki katı.',
+  m_daily:'Günlük meydan okuma', md_daily:'Herkes için aynı dünya, bugüne özel iki kural. 8 dakikada en çok puanı topla. Hikâye kaydın bozulmaz.',
+  dailyBest:'Bugünkü en iyi puanın: {n}', dailyMods:'Bugünün kuralları', dmod_rich:'Bol besin: ATP +%30', dmod_fragile:'Kırılgan zar: hasar +%50', dmod_fast:'Hızlı akıntı: hız +%20', dmod_strong:'Güçlü doğum: savaş gücü +%25', dmod_poor:'Kıt besin: ATP −%20',
+  dailyEnd:'Süre doldu!', dailyScore:'Puan: {n}', dailyRule:'Puan = toplanan ATP + her yeni aşama için 1.000', dailyBack:'Hikâyeye dön', dailyNew:'Yeni rekor!', dailyLeft:'Kalan süre', dailyDone:'Bugünkü meydan okumayı bitirdin. Yarın yeni bir dünya seni bekliyor.',
+  bestTime:'En iyi süre', timeK:'Süre',
+  achT:'Başarım açıldı', achN:'{a}/{b} başarım', achLock:'Kilitli',
+  a_food:['İlk lokma','İlk besinini ye'], a_endo:['Ortak yaşam','Mor bakteriyi yut'], a_div:['İkiye bölün','İlk bölünmeni yap'], a_fast:['Hızlı evrim','10 dakikadan kısa sürede bölün'], a_noko:['Hiç bayılmadan','Bayılmadan koloniye ulaş'],
+  a_col16:['Kalabalık','Koloniyi 16 hücreye çıkar'], a_immune:['Bağışıklık','Virüs saldırısını atlat'], a_tissue:['Doku ustası','Doku aşamasına geç'], a_organ:['Organ mimarı','Organ bonusunu %30\'a çıkar'],
+  a_org:['Canlı','Organizma aşamasına geç'], a_hunter:['Avcı','20 savaş kazan'], a_boss:['Dev avcı','Dev avcıyı yen ya da ondan kurtul'], a_rich:['Zengin','Aynı anda 20.000 ATP biriktir'],
+  a_seasons:['Dört mevsim','Bitki olarak bir yılı tamamla'], a_win:['Evrimin zirvesi','Oyunu bitir'], a_daily:['Günlük','Bir günlük meydan okumayı bitir'], a_hard:['Zorlu yol','Zor modda oyunu bitir'],
+  treeNote:'Bir dalı en az bir kez açtığında renklenir. Bitirdiğin canlılar: {n}', tr_cell:'Tek hücre', tr_col:'Koloni', tr_tis:'Doku', tr_animal:'Hayvan', tr_plant:'Bitki', tr_su:'Su', tr_kara:'Kara', tr_hava:'Hava',
+  encNote:'Oyunda karşılaştığın her şey buraya eklenir. {a}/{b} kayıt açık.', encLock:'??? (henüz karşılaşmadın)',
+  share:'Kartı paylaş', shareT:'Evrim kartım', bugRep:'Hata bildir (GitHub)', bugNote:'Tarayıcında GitHub\'da yeni bir hata kaydı açılır; sürüm ve son hatalar otomatik eklenir.',
+  kbHint:'Klavye: WASD / ok tuşları ile hareket, Boşluk atılma, Q mürekkep, R ısırma. Gamepad: sol çubuk hareket, A atılma, X mürekkep, B ısırma, Start ayarlar.'});
+Object.assign(T.en, {
+  tProg:'Progress', pg_lab:'Evolution lab', pg_ach:'Achievements', pg_tree:'Evolution tree', pg_enc:'Encyclopedia', pg_board:'Leaderboard',
+  ep:'Evolution points', epN:'{n} EP', epGain:'+{n} evolution points', labNote:'You earn evolution points (EP) by finishing stages, unlocking achievements and playing the daily challenge. Upgrades here apply to new story, hard and time-attack games.',
+  lab_atp:'Rich start', labd_atp:'Start with +150 ATP (per level)', lab_ribo:'Ready ribosome', labd_ribo:'Start with one extra ribosome', lab_ko:'Flexible membrane', labd_ko:'Lose 15% less ATP when you faint (per level)',
+  lab_skin:'Cell colour', labd_skin:'Change your cell\'s colour (looks only)', skin_base:'Classic', skin_sea:'Ocean', skin_lava:'Lava', skin_neon:'Neon', skin_frost:'Frost',
+  labBuy:'Buy · {n} EP', labMax:'Max', labUse:'Use', labOn:'Selected', labLv:'Level {a}/{b}',
+  modeT:'Choose a game mode', modeP:'A new game is starting. It replaces your current story save.',
+  m_story:'Story', md_story:'The normal game. Lab upgrades apply.', m_sandbox:'Sandbox', md_sandbox:'3× ATP, no ATP loss when you faint. No achievements or EP; just for exploring.',
+  m_time:'Time attack', md_time:'A timer runs on screen. Your fastest finish is saved.', m_hard:'Hard', md_hard:'50% more damage, 15% less ATP. EP earned is doubled.',
+  m_daily:'Daily challenge', md_daily:'The same world for everyone, with two rules just for today. Score as much as you can in 8 minutes. Your story save is safe.',
+  dailyBest:'Your best score today: {n}', dailyMods:'Today\'s rules', dmod_rich:'Rich food: ATP +30%', dmod_fragile:'Fragile membrane: damage +50%', dmod_fast:'Fast current: speed +20%', dmod_strong:'Strong birth: battle power +25%', dmod_poor:'Scarce food: ATP −20%',
+  dailyEnd:'Time is up!', dailyScore:'Score: {n}', dailyRule:'Score = ATP gathered + 1,000 for each new stage', dailyBack:'Back to story', dailyNew:'New record!', dailyLeft:'Time left', dailyDone:'You finished today\'s challenge. A new world waits for you tomorrow.',
+  bestTime:'Best time', timeK:'Time',
+  achT:'Achievement unlocked', achN:'{a}/{b} achievements', achLock:'Locked',
+  a_food:['First bite','Eat your first food'], a_endo:['Living together','Swallow the purple bacterium'], a_div:['Split in two','Divide for the first time'], a_fast:['Fast evolution','Divide in under 10 minutes'], a_noko:['Never fainted','Reach the colony without fainting'],
+  a_col16:['Crowded','Grow the colony to 16 cells'], a_immune:['Immunity','Survive the virus attack'], a_tissue:['Tissue master','Reach the tissue stage'], a_organ:['Organ architect','Raise the organ bonus to 30%'],
+  a_org:['Alive','Reach the organism stage'], a_hunter:['Hunter','Win 20 battles'], a_boss:['Giant slayer','Beat or outlast the giant predator'], a_rich:['Rich','Hold 20,000 ATP at once'],
+  a_seasons:['Four seasons','Live through a whole year as a plant'], a_win:['Top of evolution','Finish the game'], a_daily:['Daily','Finish a daily challenge'], a_hard:['The hard way','Finish the game in hard mode'],
+  treeNote:'A branch lights up once you have opened it at least once. Creatures you have become: {n}', tr_cell:'Single cell', tr_col:'Colony', tr_tis:'Tissue', tr_animal:'Animal', tr_plant:'Plant', tr_su:'Water', tr_kara:'Land', tr_hava:'Air',
+  encNote:'Everything you meet in the game is added here. {a}/{b} entries unlocked.', encLock:'??? (not met yet)',
+  share:'Share card', shareT:'My evolution card', bugRep:'Report a bug (GitHub)', bugNote:'Opens a new issue on GitHub in your browser; the version and recent errors are filled in for you.',
+  kbHint:'Keyboard: WASD / arrow keys to move, Space dash, Q ink, R bite. Gamepad: left stick to move, A dash, X ink, B bite, Start settings.'});
+
+/* ---------- persistent meta store (shared by all save slots) ---------- */
+const MKEY = 'cellsim-meta';
+const META = {ep: 0, lab: {atp: 0, ribo: 0, ko: 0}, skins: ['base'], skin: 'base', ach: {}, best: {}, daily: {}, enc: {}, tree: {}};
+try { const m = JSON.parse(localStorage.getItem(MKEY) || '{}'); for (const k in m) META[k] = m[k] && typeof m[k] === 'object' && !Array.isArray(m[k]) ? Object.assign(META[k] || {}, m[k]) : m[k]; } catch (e) {}
+const saveMeta = () => { try { localStorage.setItem(MKEY, JSON.stringify(META)); } catch (e) {} };
+const mode = () => S.mode || 'story';
+const isSandbox = () => mode() === 'sandbox';
+function addEP(n, x, y) {
+  n = Math.round(n * (mode() === 'hard' ? 2 : 1)); if (n <= 0 || isSandbox()) return;
+  META.ep += n; saveMeta();
+  if (playing) pop(x ?? S.x, (y ?? S.y) - 80, fillT('epGain', {n}), '#c06bff', 1);
+}
+
+/* ---------- lab ---------- */
+const LAB = [{k: 'atp', max: 3, cost: [10, 20, 35]}, {k: 'ribo', max: 1, cost: [25]}, {k: 'ko', max: 2, cost: [20, 40]}];
+const SKINS = {base: [0, ''], sea: [15, 'hue-rotate(160deg) saturate(1.1)'], lava: [15, 'hue-rotate(-25deg) saturate(1.6) brightness(1.05)'], neon: [25, 'hue-rotate(250deg) saturate(1.8) brightness(1.15)'], frost: [25, 'hue-rotate(185deg) saturate(.45) brightness(1.25)']};
+const skinFilter = () => (SKINS[META.skin] || SKINS.base)[1] || '';
+let pendingMode = 'story';
+HOOK.newGame.push(() => {
+  S.mode = pendingMode; S.tut = S.mode !== 'story';
+  if (S.mode === 'story' || S.mode === 'hard' || S.mode === 'time') {
+    S.atp += 150 * META.lab.atp; S.total = 0;
+    if (META.lab.ribo) S.org.ribo = (S.org.ribo || 1) + 1;
+  }
+  if (S.mode === 'daily') { S.day = today(); S.mods = dailyMods(S.day); S.tut = true; }
+});
+HOOK.ko.push(() => isSandbox() ? 0 : mode() === 'daily' ? 1 : 1 - .15 * META.lab.ko);
+HOOK.gain.push(() => isSandbox() ? 3 : mode() === 'hard' ? .85 : 1);
+HOOK.hurt.push(() => mode() === 'hard' ? 1.5 : 1);
+HOOK.plant.push(() => isSandbox() ? 3 : mode() === 'hard' ? .85 : 1);
+
+/* ---------- daily challenge ---------- */
+const DMODS = {rich: ['gain', 1.3], fragile: ['hurt', 1.5], fast: ['speed', 1.2], strong: ['power', 1.25], poor: ['gain', .8]};
+function dailyMods(day) {
+  const r = mulberry(seedOf('mods-' + day)), keys = Object.keys(DMODS), a = keys.splice(Math.floor(r() * keys.length), 1)[0];
+  let b = keys[Math.floor(r() * keys.length)]; if (DMODS[b][0] === DMODS[a][0]) b = keys.find(k => DMODS[k][0] !== DMODS[a][0]);
+  return [a, b];
+}
+for (const h of ['gain', 'hurt', 'speed', 'power']) HOOK[h].push(() => mode() !== 'daily' ? 1 : (S.mods || []).reduce((v, k) => DMODS[k] && DMODS[k][0] === h ? v * DMODS[k][1] : v, 1));
+const DAILY_LEN = 480;
+const dailyScore = () => Math.round(S.total + 1000 * (S.stage - 1 + (S.done ? 1 : 0)));
+function dailyStart() {
+  save(); const prev = PREF.slot === 'd' ? (PREF.prevSlot || 1) : PREF.slot;
+  try {
+    const raw = JSON.parse(localStorage.getItem(slotKey('d')) || 'null');
+    if (!raw || !raw.S || raw.S.day !== today()) {
+      Math.random = mulberry(seedOf('cellsim-' + today()));
+      pendingMode = 'daily'; S = fresh(); for (const f of HOOK.newGame) f();
+      localStorage.setItem(slotKey('d'), JSON.stringify({S, lang, cards: cardsOn, music: musicOn, sfx: sfxOn, cust, col: colSet, bgd}));
+    }
+  } catch (e) {}
+  PREF.prevSlot = prev; PREF.slot = 'd'; savePrefs(); location.reload();
+}
+function dailyLeave() { PREF.slot = PREF.prevSlot || 1; savePrefs(); location.reload(); }
+function dailyEndShow() {
+  const sc = S.dailyScore, best = META.daily[S.day] || 0;
+  $('#dlT').textContent = t('dailyEnd'); $('#dlS').textContent = fillT('dailyScore', {n: fmt(sc)});
+  $('#dlP').textContent = (sc >= best ? t('dailyNew') + ' ' : '') + t('dailyRule') + '. ' + t('dailyDone');
+  $('#dlBack').textContent = t('dailyBack'); $('#banner').classList.remove('go'); openOv('#dailyEnd');
+}
+HOOK.tick.push(() => {
+  if (mode() !== 'daily') return;
+  if (S.day !== today() && !S.dailyScore) { S.dailyScore = dailyScore(); }
+  if (!S.dailyScore && S.time >= DAILY_LEN) {
+    S.dailyScore = dailyScore(); const prev = META.daily[S.day] || 0;
+    META.daily[S.day] = Math.max(prev, S.dailyScore); saveMeta(); save();
+    if (!prev) addEP(Math.min(15, 3 + Math.floor(S.dailyScore / 1500)));
+    achUnlock('daily'); onlineSubmit('daily', S.dailyScore); sfx('fanfare'); helix(['#ffd54a', '#c06bff'], 1.6);
+    dailyEndShow();
+  }
+});
+$('#dlBack').onclick = () => dailyLeave();
+
+/* ---------- timer for time attack and daily ---------- */
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+HOOK.screen.push(() => {
+  if (!playing || (mode() !== 'time' && mode() !== 'daily')) return;
+  const mob = document.body.classList.contains('mob'), land = mob && document.body.classList.contains('land');
+  const txt = mode() === 'daily' ? `${t('dailyLeft')} ${clock(Math.max(0, DAILY_LEN - S.time))} · ${fmt(dailyScore())}` : `${t('timeK')} ${clock(S.time)}${META.best.time ? ' · ' + t('bestTime') + ' ' + clock(META.best.time) : ''}`;
+  ctx.save(); ctx.font = '800 16px Nunito, sans-serif'; ctx.textAlign = 'center';
+  const w = ctx.measureText(txt).width + 26, y = land ? 94 : mob ? 200 : 122;
+  ctx.fillStyle = 'rgba(4,20,28,.62)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(VW / 2 - w / 2, y - 16, w, 30, 15); else ctx.rect(VW / 2 - w / 2, y - 16, w, 30); ctx.fill();
+  ctx.fillStyle = mode() === 'daily' && DAILY_LEN - S.time < 60 ? '#ff7a59' : '#ffd54a'; ctx.fillText(txt, VW / 2, y + 5); ctx.restore();
+});
+
+/* ---------- end of stage: EP, best times, sharing ---------- */
+HOOK.end.push((kind, cr) => {
+  const ek = 'ep' + kind; if (!S[ek]) { S[ek] = 1; addEP([0, 5, 10, 15, 30][kind]); }
+  if (kind === 1 && S.time < 600) achUnlock('fast');
+  if (kind === 1 && !S.kos) achUnlock('noko');
+  if (kind === 4) {
+    achUnlock('win'); if (mode() === 'hard') achUnlock('hard');
+    if (mode() === 'time' && (!META.best.time || S.time < META.best.time)) { META.best.time = Math.round(S.time); saveMeta(); onlineSubmit('time', Math.round(S.time)); }
+  }
+  setTimeout(() => {
+    if (mode() === 'time' && kind === 4) $('#stats').insertAdjacentHTML('beforeend', `<li>${t('bestTime')}: <b>${clock(META.best.time)}</b></li>`);
+    $('#stats').insertAdjacentHTML('beforeend', `<li>${t('ep')}: <b>${META.ep}</b></li>`);
+  }, 0);
+});
+
+/* ---------- achievements ---------- */
+const ACH = ['food', 'endo', 'div', 'fast', 'noko', 'col16', 'immune', 'tissue', 'organ', 'org', 'hunter', 'boss', 'rich', 'seasons', 'win', 'daily', 'hard'];
+const ACH_TEST = {food: () => S.total > 0, endo: () => S.endo && S.stage === 1 && n('mito') > 0, div: () => S.divided, col16: () => S.stage === 2 && S.cells >= 16, immune: () => S.virusHit && !inf, tissue: () => S.colDone,
+  organ: () => S.stage >= 3 && orgBonus() >= .3, org: () => S.tisDone, hunter: () => S.wins >= 20, boss: () => S.bossDone, rich: () => S.atp >= 20000, seasons: () => S.seaM === 15};
+let achQ = [], achT = 0, achTick = 0;
+function achUnlock(k) {
+  if (META.ach[k] || isSandbox() || !T[lang]['a_' + k]) return;
+  META.ach[k] = Date.now(); saveMeta(); achQ.push(k); addEP(5);
+}
+HOOK.tick.push(dt => {
+  if ((achTick += dt) < .5) return; achTick = 0;
+  for (const k in ACH_TEST) if (!META.ach[k] && ACH_TEST[k]()) achUnlock(k);
+  /* encyclopedia + tree bookkeeping */
+  let ch = 0;
+  for (const k in S.seen) if (k.startsWith('i_') && Array.isArray(T.tr[k]) && !META.enc[k]) { META.enc[k] = 1; ch = 1; }
+  const tr = ['cell', 'col', 'tis', 'org'][S.stage - 1]; if (tr && !META.tree[tr]) { META.tree[tr] = 1; ch = 1; }
+  if (S.path && !META.tree[S.path]) { META.tree[S.path] = 1; ch = 1; }
+  if (S.path === 'animal' && S.q[0] && !META.tree['h_' + S.q[0]]) { META.tree['h_' + S.q[0]] = 1; ch = 1; }
+  if (ch) saveMeta();
+});
+HOOK.after.push(dt => {
+  if (achT > 0) { achT -= dt; if (achT <= 0) $('#achPop').classList.remove('on'); return; }
+  const k = achQ.shift(); if (!k) return;
+  $('#achK').textContent = t('achT'); $('#achN').textContent = T[lang]['a_' + k][0]; $('#achD').textContent = T[lang]['a_' + k][1] + ' · +5 EP';
+  $('#achPop').classList.add('on'); achT = 3.5; sfx('power');
+});
+
+/* ---------- menu: mode picker + progress tab ---------- */
+let pgTab = 'lab';
+function modeUI() {
+  const best = META.daily[today()];
+  $('#modeL').innerHTML = ['story', 'time', 'hard', 'sandbox'].map(m => `<button data-mode="${m}" class="opt"><b>${t('m_' + m)}</b><span>${t('md_' + m)}</span></button>`).join('') +
+    `<button data-mode="daily" class="opt daily"><b>${t('m_daily')} · ${today()}</b><span>${t('md_daily')}</span><span class="mods">${t('dailyMods')}: ${dailyMods(today()).map(k => t('dmod_' + k)).join(' · ')}</span>${best ? `<i>${fillT('dailyBest', {n: fmt(best)})}</i>` : ''}</button>`;
+}
+function progUI() {
+  $$('#pgNav [data-pg]').forEach(b => { b.classList.toggle('on-b', b.dataset.pg === pgTab); if (b.dataset.pg === 'board') b.hidden = !ONLINE; });
+  const box = $('#pgBox');
+  if (pgTab === 'lab') {
+    box.innerHTML = `<p class="epBig">${fillT('epN', {n: META.ep})}</p><p class="note">${t('labNote')}</p>` + LAB.map(L => {
+      const lv = META.lab[L.k] || 0, c = L.cost[lv];
+      return `<div class="labRow"><div><b>${t('lab_' + L.k)}</b><span>${t('labd_' + L.k)}</span><small>${fillT('labLv', {a: lv, b: L.max})}</small></div><button data-lab="${L.k}" ${lv >= L.max || META.ep < c ? 'disabled' : ''}>${lv >= L.max ? t('labMax') : fillT('labBuy', {n: c})}</button></div>`;
+    }).join('') + `<h3>${t('lab_skin')}</h3><p class="note">${t('labd_skin')}</p><div class="skins">` + Object.keys(SKINS).map(k => {
+      const own = META.skins.includes(k), on = META.skin === k;
+      return `<button data-skin="${k}" class="${on ? 'on-b' : ''}" ${!own && META.ep < SKINS[k][0] ? 'disabled' : ''}><i style="filter:${SKINS[k][1] || 'none'}"></i><b>${t('skin_' + k)}</b><small>${on ? t('labOn') : own ? t('labUse') : fillT('labBuy', {n: SKINS[k][0]})}</small></button>`;
+    }).join('') + '</div>';
+  } else if (pgTab === 'ach') {
+    box.innerHTML = `<p class="note">${fillT('achN', {a: ACH.filter(k => META.ach[k]).length, b: ACH.length})}</p><div class="achGrid">` + ACH.map(k => {
+      const on = META.ach[k], [nm, d] = T[lang]['a_' + k];
+      return `<div class="ach ${on ? 'on' : ''}"><span class="aic">${on ? '★' : '☆'}</span><b>${nm}</b><small>${d}</small></div>`;
+    }).join('') + '</div>';
+  } else if (pgTab === 'tree') {
+    const nd = (k, lb) => `<div class="tn ${META.tree[k] ? 'on' : ''}">${t(lb)}</div>`;
+    box.innerHTML = `<p class="note">${fillT('treeNote', {n: colSet.length})}</p><div class="tree">${nd('cell', 'tr_cell')}<i class="tl"></i>${nd('col', 'tr_col')}<i class="tl"></i>${nd('tis', 'tr_tis')}<i class="tl"></i>
+      <div class="tfork"><div class="tbr">${nd('animal', 'tr_animal')}<div class="tsub">${nd('h_su', 'tr_su')}${nd('h_kara', 'tr_kara')}${nd('h_hava', 'tr_hava')}</div></div><div class="tbr">${nd('plant', 'tr_plant')}</div></div></div>`;
+  } else if (pgTab === 'enc') {
+    const keys = Object.keys(T.tr).filter(k => k.startsWith('i_') && Array.isArray(T.tr[k]) && Array.isArray(T[lang][k]));
+    const open = keys.filter(k => META.enc[k]);
+    box.innerHTML = `<p class="note">${fillT('encNote', {a: open.length, b: keys.length})}</p><div class="enc">` + keys.map(k => META.enc[k]
+      ? `<details><summary>${T[lang][k][0]}</summary><p>${T[lang][k][1]}</p></details>` : `<div class="encL">${t('encLock')}</div>`).join('') + '</div>';
+  } else if (pgTab === 'board') boardUI(box);
+}
+$('#pgNav').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b) return; pgTab = b.dataset.pg; sfx('buy'); progUI(); };
+$('#pgBox').onclick = e => {
+  const lb = e.target.closest('[data-lab]'), sk = e.target.closest('[data-skin]');
+  if (lb) { const L = LAB.find(q => q.k === lb.dataset.lab), lv = META.lab[L.k] || 0, c = L.cost[lv]; if (lv < L.max && META.ep >= c) { META.ep -= c; META.lab[L.k] = lv + 1; saveMeta(); sfx('buy'); } progUI(); }
+  if (sk) { const k = sk.dataset.skin; if (!META.skins.includes(k)) { if (META.ep < SKINS[k][0]) return; META.ep -= SKINS[k][0]; META.skins.push(k); } META.skin = k; saveMeta(); sfx('buy'); progUI(); }
+};
+$('#modeL').onclick = e => {
+  const b = e.target.closest('[data-mode]'); if (!b) return; const m = b.dataset.mode; auInit();
+  if (m === 'daily') { dailyStart(); return; }
+  pendingMode = m; irisGo(() => { newGame(); begin(); });
+};
+const menuUI0 = menuUI;
+menuUI = function () {
+  menuUI0();
+  const d = PREF.slot === 'd';
+  $('#bDailyBack').hidden = !d; $('#bDailyBack').textContent = t('dailyBack');
+  if (d) { $('#bStart').textContent = S.dailyScore ? t('dailyEnd') : S.time > 1 ? t('cont') : t('start'); $('#bNew').hidden = true; }
+  if (menuTab === 'mode') modeUI();
+  if (menuTab === 'prog') progUI();
+};
+$('#bStart').onclick = () => {
+  auInit();
+  if (PREF.slot === 'd') { if (S.dailyScore) { dailyEndShowMenu(); return; } irisGo(begin); return; }
+  if (S.done || S.time <= 1) { menuTab = 'mode'; sfx('buy'); menuUI(); return; }
+  irisGo(begin);
+};
+$('#bNew').onclick = () => { auInit(); menuTab = 'mode'; sfx('buy'); menuUI(); };
+$('#bDailyBack').onclick = () => dailyLeave();
+function dailyEndShowMenu() { menuTab = 'how'; menuUI(); $('#mTab section[data-sec=how] p').textContent = `${t('dailyDone')} ${fillT('dailyScore', {n: fmt(S.dailyScore)})}`; }
+
+/* ---------- share card ---------- */
+function shareCard() {
+  const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0b3a48'); bg.addColorStop(1, '#03141b'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(160,230,255,${.04 + hsh(i) * .08})`; g.beginPath(); g.arc(hsh(i + 1) * W, hsh(i + 2) * H, 4 + hsh(i + 3) * 30, 0, 7); g.fill(); }
+  const wc = $('#wc');
+  if (wc && !wc.hidden && isOn('#win')) { g.save(); g.globalAlpha = .95; g.drawImage(wc, 60, 150, 520, 320); g.restore(); }
+  else for (const [cx, k] of [[230, 0], [410, 1]]) {
+    const gr = g.createRadialGradient(cx - 20, 290, 10, cx, 315, 95); gr.addColorStop(0, '#ffd2bf'); gr.addColorStop(.6, '#ff9e7a'); gr.addColorStop(1, '#c4664a');
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, 315, 92, 0, 7); g.fill(); g.strokeStyle = '#ffe3d6'; g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#8a3d5c'; g.beginPath(); g.arc(cx + (k ? 14 : -14), 305, 30, 0, 7); g.fill(); g.fillStyle = '#c06bff'; g.beginPath(); g.arc(cx + (k ? 20 : -8), 298, 10, 0, 7); g.fill();
+  }
+  g.fillStyle = '#ffd54a'; g.font = '800 30px Nunito, sans-serif'; g.fillText('CELL SIMULATOR', 640, 110);
+  g.fillStyle = '#ffffff'; g.font = '800 46px Nunito, sans-serif';
+  const title = $('#wT').textContent || t('shareT'); let y = 180;
+  for (const ln of wrapText(g, title, 500)) { g.fillText(ln, 640, y); y += 54; }
+  g.font = '600 26px Nunito, sans-serif'; g.fillStyle = '#cfe9f1'; y += 10;
+  for (const li of $$('#stats li')) { g.fillText(li.textContent, 640, y); y += 38; }
+  g.fillStyle = '#c06bff'; g.fillText(`${t('m_' + mode())} · ${fillT('achN', {a: ACH.filter(k => META.ach[k]).length, b: ACH.length})}`, 640, Math.min(H - 60, y + 14));
+  g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '600 20px Nunito, sans-serif'; g.fillText('efegencer06-ai.github.io/cell-simulator', 60, H - 40);
+  c.toBlob(async b => {
+    if (window.claude && window.claude.use) { /* inside a Claude artifact: the viewer's download capability */
+      const dl = await window.claude.use('downloads').catch(() => null);
+      if (dl) { try { await dl.save({filename: 'cell-simulator.png', data: b}); } catch (e) {} return; }
+    }
+    const f = new File([b], 'cell-simulator.png', {type: 'image/png'});
+    try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Cell Simulator'}); return; } } catch (e) {}
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cell-simulator.png'; document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
+function wrapText(g, s, w) { const out = []; let ln = ''; for (const wd of s.split(' ')) { const tr = ln ? ln + ' ' + wd : wd; if (g.measureText(tr).width > w && ln) { out.push(ln); ln = wd; } else ln = tr; } if (ln) out.push(ln); return out; }
+$('#bShare').onclick = () => { sfx('buy'); shareCard(); };
+
+/* ---------- bug report ---------- */
+$('#bBug').onclick = () => {
+  const errs = (JSON.parse(localStorage.getItem('cellsim-errors') || '[]') || []).slice(-5).map(e => '- ' + (e.m || JSON.stringify(e))).join('\n');
+  const body = `**Sürüm / Version:** ${VER}\n**Tarayıcı / Browser:** ${navigator.userAgent}\n**Aşama / Stage:** ${S.stage}, ${mode()}\n\n**Ne oldu? / What happened?**\n\n\n**Son hatalar / Recent errors:**\n${errs || '-'}`;
+  window.open('https://github.com/efegencer06-ai/cell-simulator/issues/new?title=' + encodeURIComponent('Hata: ') + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
+};
+
+/* ---------- keyboard (WASD / arrows) + gamepad ---------- */
+const KEYS = {};
+const KMAP = {w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0]};
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (KMAP[k] && playing && !paused) { KEYS[k] = 1; if (k.startsWith('arrow')) e.preventDefault(); } });
+addEventListener('keyup', e => { delete KEYS[e.key.toLowerCase()]; });
+addEventListener('blur', () => { for (const k in KEYS) delete KEYS[k]; });
+let padPrev = {};
+HOOK.tick.push(() => {
+  if (isPlant()) return;
+  let dx = 0, dy = 0;
+  for (const k in KEYS) { dx += KMAP[k][0]; dy += KMAP[k][1]; }
+  const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+  const gp = pads[0];
+  if (gp) {
+    const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0; if (Math.hypot(ax, ay) > .2) { dx += ax; dy += ay; }
+    const btn = i => gp.buttons[i] && gp.buttons[i].pressed, edge = i => btn(i) && !padPrev[i];
+    if (edge(0)) abUse('dash'); if (edge(2)) abUse('ink'); if (edge(1)) abUse('bite'); if (edge(9)) $('#gear').click();
+    padPrev = {}; gp.buttons.forEach((b, i) => { if (b.pressed) padPrev[i] = 1; });
+  }
+  const m = Math.hypot(dx, dy); if (m < .1) return;
+  const k = Math.min(1, m) * 320 / m; target.x = S.x + dx * k; target.y = S.y + dy * k;
+});
+
+/* ---------- adaptive music: how dangerous is it right now? ---------- */
+function dangerLvl() {
+  if (!playing || paused) return 0;
+  if (fight || (typeof bossRef !== 'undefined' && bossRef)) return 2;
+  const P = power();
+  for (const f of foes) { const d = Math.hypot(f.x - S.x, f.y - S.y); if (d < 420 && ((f.E && f.E > P * 1.05) || (!f.E && f.ty !== 'phage' && !['bactc', 'virus'].includes(f.ty)) || (f.ty === 'phage' && !S.virusHit))) return 1; }
+  return 0;
+}
+/* ================= v2.0: optional online leaderboard (off until ONLINE is set) =================
+   ONLINE is the URL of the Cloudflare Worker in /server (e.g. https://cellsim-api.<name>.workers.dev).
+   While it is empty, nothing is sent anywhere and the leaderboard tab stays hidden. */
+const ONLINE = '{{ONLINE_URL}}'.startsWith('{{') ? '' : '{{ONLINE_URL}}';
+Object.assign(T.tr, {bName:'Takma adın', bNamePh:'ör. hucreci06', bSave:'Kaydet', b_daily:'Bugünün günlük meydan okuması', b_time:'Zamana karşı (en hızlı)', bEmpty:'Henüz skor yok.', bErr:'Skor tablosuna ulaşılamadı.', bNote:'Skorların sadece takma adınla gönderilir.'});
+Object.assign(T.en, {bName:'Your nickname', bNamePh:'e.g. cellfan06', bSave:'Save', b_daily:'Today\'s daily challenge', b_time:'Time attack (fastest)', bEmpty:'No scores yet.', bErr:'Could not reach the leaderboard.', bNote:'Only your nickname is sent with your scores.'});
+const pid = () => { if (!PREF.pid) { PREF.pid = Math.random().toString(36).slice(2) + Date.now().toString(36); savePrefs(); } return PREF.pid; };
+const nick = () => (PREF.nick || '').slice(0, 20);
+async function onlineSubmit(kind, score) {
+  if (!ONLINE || !nick()) return;
+  try { await fetch(ONLINE + '/score', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({kind, score, day: kind === 'daily' ? S.day : null, pid: pid(), name: nick(), ver: VER})}); } catch (e) { logErr && logErr('online: ' + e.message); }
+}
+async function boardUI(box) {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  box.innerHTML = `<div class="nameRow"><label>${t('bName')} <input id="nickIn" maxlength="20" placeholder="${t('bNamePh')}" value="${esc(nick())}"></label><button id="nickOk">${t('bSave')}</button></div><p class="note">${t('bNote')}</p><div id="boards">…</div>`;
+  $('#nickOk').onclick = () => { PREF.nick = $('#nickIn').value.trim().slice(0, 20); savePrefs(); sfx('buy'); };
+  try {
+    const [d, tm] = await Promise.all([fetch(`${ONLINE}/top?kind=daily&day=${today()}`).then(r => r.json()), fetch(`${ONLINE}/top?kind=time`).then(r => r.json())]);
+    const list = (rows, f) => rows.length ? `<ol>${rows.map(r => `<li class="${r.name === nick() ? 'me' : ''}"><b>${esc(r.name)}</b><span>${f(r.score)}</span></li>`).join('')}</ol>` : `<p>${t('bEmpty')}</p>`;
+    $('#boards').innerHTML = `<h3>${t('b_daily')}</h3>${list(d, fmt)}<h3>${t('b_time')}</h3>${list(tm, clock)}`;
+  } catch (e) { $('#boards').textContent = t('bErr'); }
+}
+/* ================= DEBUG HOOK (tests and the balance simulator; only with ?debug in the address) ================= */
+if (/[?&]debug\b/.test(location.search)) {
+  window.__g = {
+    get S() { return S; }, get target() { return target; }, get foes() { return foes; }, get foods() { return foods; },
+    get pu() { return pu; }, get inf() { return inf; }, get fx() { return fx; }, get fight() { return fight; },
+    get playing() { return playing; }, get paused() { return paused; },
+    get php() { return php; }, set php(v) { php = v; },
+    reqs, upkeep, gain, tasksDone, makeTasks, taskEv, knockout, spawnPU, power, costC, costT, themeKey, WW, WH, divide, market, openOv, plantClick, tText, tProg, quizPending,
+    get pests() { return pests; }, get plantView() { return {POX, POY, PZ}; }, get vent() { return vent; }, get zones() { return zones; }, get needles() { return needles; },
+    get endoB() { return endoB; }, get ev() { return ev; }, get bees() { return bees; }, get pod() { return pod; }, get bossRef() { return bossRef; },
+    get abCd() { return abCd; }, get abOn() { return abOn; }, abHas, abUse, orgBonus, organOpen, rogueRemove, rogueCost, evStart, season, formPts, xrowUpd,
+    setT(x, y) { target.x = x; target.y = y; },
+    done() { (S.tasks || []).forEach(q => { q.p = 999; q.base = -1e9; q.t0 = -1e9; q.mx = 999; }); S.lastDmg = -1e9; if ((S.tasks || []).some(q => q.k === 'boss')) S.bossT = 999; },
+    addPhage(dx, dy) { foes.push({ty: 'phage', x: S.x + dx, y: S.y + dy, r: 30, vx: 0, vy: 0, cool: 0, t: 0, a: 0, dash: 0}); },
+    step(n, dt = 1 / 30) { for (let i = 0; i < n && playing && !paused; i++) { update(dt); fxUpdate(dt); } hud(); }
+  };
+}
 /* ================= LOOP ================= */
 if (isPlant()) plantInit(); else resetWorld(); if (S.stage === 2) layout();
-let last = performance.now(), hudT = 0, saveT = 0;
+let last = performance.now(), hudT = 0, saveT = 0, bakT = 60, acc = 0;
+const STEP = 1 / 60;
 function frame(now) {
+  if (PREF.fps === 30 && now - last < 30) { requestAnimationFrame(frame); return; }
   const dt = Math.min(.05, (now - last) / 1000); last = now; flashA = Math.max(0, flashA - dt * 1.6); irisTick(now);
-  if (playing && !paused) { joyTick(); update(dt); fxUpdate(dt); hudT -= dt; saveT -= dt; if (hudT <= 0) { hud(); hudT = .1; } if (saveT <= 0) { save(); saveT = 5; } }
+  if (playing && !paused) {
+    /* fixed time step: the simulation runs at 60 steps per second whatever the screen's frame rate */
+    acc += dt; let n = 0;
+    while (acc >= STEP && n < 4 && playing && !paused) { joyTick(); update(STEP); fxUpdate(STEP); acc -= STEP; n++; }
+    if (n === 4) acc = 0;
+    hudT -= dt; saveT -= dt; bakT -= dt;
+    if (hudT <= 0) { hud(); hudT = .1; }
+    if (saveT <= 0) { save(); saveT = 5; }
+    if (bakT <= 0) { bakT = 60; try { localStorage.setItem(KEY + '-bak', localStorage.getItem(KEY)); } catch (e) {} }
+  } else acc = 0;
   if (!playing) { drawMenu(now); if (isOn('#start') && menuTab === 'look') drawPreview(now / 1000); } else draw();
   if (playing && !isPlant()) drawMini(); if (isOn('#win')) { if (winCr) drawWin(now / 1000); else if (badgeK) drawBadge(now / 1000); } envCheck();
   requestAnimationFrame(frame);
 }
 menuTab = S.time > 1 ? 'look' : 'how'; applyLang(); requestAnimationFrame(frame);
+if (PREF.seenVer !== VER) { if (S.time > 1) newsOpen(); else { PREF.seenVer = VER; savePrefs(); } }
 }
 
 </script>
